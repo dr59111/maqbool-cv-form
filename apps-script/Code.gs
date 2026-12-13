@@ -38,21 +38,7 @@ function doGet() {
 function doPost(e) {
   var requestId = '';
   try {
-    var props = PropertiesService.getScriptProperties();
-    var spreadsheetId = props.getProperty('SPREADSHEET_ID');
-    var recipient = props.getProperty('NOTIFICATION_EMAIL');
-    var tabName = props.getProperty('SHEET_TAB_NAME') || 'CV Submissions';
-
-    if (!spreadsheetId || !recipient || !isValidEmail_(recipient)) {
-      throw new Error('The form owner has not completed the Apps Script configuration.');
-    }
-
     var params = (e && e.parameter) ? e.parameter : {};
-    // Hidden honeypot. Normal clients leave this blank.
-    if (String(params.website || '').trim()) {
-      throw new Error('Submission could not be accepted.');
-    }
-
     var raw = String(params.payload || '');
     if (!raw || raw.length > MAX_PAYLOAD_CHARS) {
       throw new Error('The submitted form is empty or too large. Please shorten the information and retry.');
@@ -62,6 +48,20 @@ function doPost(e) {
     requestId = String(payload.requestId || '');
     if (!/^[A-Za-z0-9_-]{12,100}$/.test(requestId)) {
       throw new Error('The submission reference is invalid. Please refresh the form and retry.');
+    }
+
+    // Hidden honeypot. Normal clients leave this blank.
+    if (String(params.website || '').trim()) {
+      throw new Error('Submission could not be accepted.');
+    }
+
+    var props = PropertiesService.getScriptProperties();
+    var spreadsheetId = props.getProperty('SPREADSHEET_ID');
+    var recipient = props.getProperty('NOTIFICATION_EMAIL');
+    var tabName = props.getProperty('SHEET_TAB_NAME') || 'CV Submissions';
+
+    if (!spreadsheetId || !recipient || !isValidEmail_(recipient)) {
+      throw new Error('The form owner has not completed the Apps Script configuration.');
     }
 
     var candidateName = cleanText_(payload.candidateName, 120);
