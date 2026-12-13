@@ -68,8 +68,8 @@ function doPost(e) {
     var email = cleanText_(payload.email, 254).toLowerCase();
     var phone = cleanText_(payload.phone, 60);
     var cvText = cleanText_(payload.cvText, 18000);
-    if (!candidateName || !isValidEmail_(email) || !cvText) {
-      throw new Error('Please provide your name, a valid email address and CV information.');
+    if (!candidateName || (email && !isValidEmail_(email)) || (!email && !phone) || !cvText) {
+      throw new Error('Please provide your name, a valid email address if supplied, and at least one contact method (email or phone).');
     }
     if (payload.consent !== true) {
       throw new Error('Consent was not confirmed. Please review the consent box and submit again.');
@@ -95,7 +95,7 @@ function doPost(e) {
         var previousStatus = String(sheet.getRange(rowNumber, 10).getValues()[0][0] || '');
         alreadyNotified = previousStatus.indexOf('Notification sent to MailApp') === 0;
       } else {
-        enforceRateLimit_(email);
+        enforceRateLimit_(email || phone);
         var now = new Date();
         var formJson = JSON.stringify(payload.formData);
         var consentAt = cleanText_(payload.consentAt, 80) || now.toISOString();
@@ -166,8 +166,8 @@ function findRequestRow_(sheet, requestId) {
   return found ? found.getRow() : 0;
 }
 
-function enforceRateLimit_(email) {
-  var digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, email);
+function enforceRateLimit_(contactIdentifier) {
+  var digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(contactIdentifier).toLowerCase());
   var key = 'rate_' + digest.map(function(b) {
     var n = (b + 256) % 256;
     return ('0' + n.toString(16)).slice(-2);
