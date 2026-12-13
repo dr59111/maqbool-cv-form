@@ -77,6 +77,7 @@
     <div class="footer"><div class="footer-inner"><span>Private CV information form · UK English · No analytics are installed.</span><span>Local autosave is not a backup. Save a copy before clearing browser data.</span></div></div>
   </div>
 
+  <input id="websiteTrap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px">
   <div class="sr-only" id="globalStatus" role="status" aria-live="polite"></div>
 
   <script>
@@ -250,7 +251,7 @@
           '<div class="inline-note">Right-to-work and pay details are submitted for private job-matching context. They are not automatically printed in the CV. Never upload identity documents through this form.</div>';
       }else{
         body=stepHeader('Step 6 of 6','Review your CV and consent','Check every section carefully. Use Edit to return to a step. Nothing is sent until you tick the consent box and confirm submission.')+
-          '<div class="review-list">'+reviewRow('Personal details',0,Boolean(p.fullName && (p.phone||p.email)))+reviewRow('Profile and skills',1,Boolean(d.profile||d.skills.length))+reviewRow('Employment history',2,d.jobs.length>0)+reviewRow('Education and qualifications',3,d.education.length>0)+reviewRow('Additional information',4,Boolean(a.drivingLicence||a.fltLicence||a.otherTraining||a.rightToWork||a.availability||a.shiftTravel||a.pay))+'</div>'+
+          '<div class="inline-note">Review the complete CV in the Live CV preview panel before submitting. On a phone, tap the Live CV preview tab above to view the full document.</div><div class="review-list">'+reviewRow('Personal details',0,Boolean(p.fullName && (p.phone||p.email)))+reviewRow('Profile and skills',1,Boolean(d.profile||d.skills.length))+reviewRow('Employment history',2,d.jobs.length>0)+reviewRow('Education and qualifications',3,d.education.length>0)+reviewRow('Additional information',4,Boolean(a.drivingLicence||a.fltLicence||a.otherTraining||a.rightToWork||a.availability||a.shiftTravel||a.pay))+'</div>'+
           '<div class="privacy-box"><strong>What will be sent:</strong> the information you entered in this form, including contact details, employment history, skills, qualifications and any optional job-matching details. A CV text version is included so the recipient can review it easily.<br><strong>Who receives it:</strong> the CV form owner, through the configured Formspree account and its submission dashboard. Email notifications go to the address verified in that account.<br><strong>Why:</strong> to prepare and review your CV and, where relevant, match you with suitable roles. Your information is not published on this website or shown to other applicants.<br><strong>Local saving:</strong> before submission, answers are saved only in this browser on this device. That local copy is not backed up or sent automatically. After submission, Formspree processes and stores the submission according to its own service terms and retention settings.</div>'+
           '<label class="checkline"><input id="consentCheck" type="checkbox" '+(state.consent?'checked':'')+'><span>I have reviewed the information and consent to sending the details above to the CV form owner for CV preparation and relevant job matching. I understand I can request a correction or deletion by contacting the person who shared this form with me.</span></label>'+
           '<div class="notice '+(state.sent?'show success-notice':'')+'" id="submitSuccess" role="status">Your submission has been received by the submission service. The form owner can now review it. Keep a copy of your CV if you need one.</div>'+
@@ -434,7 +435,7 @@
         fd.append('CV text',cvText());
         fd.append('Full form data (JSON)',JSON.stringify(state.data,null,2));
         fd.append('Consent','Yes - '+new Date().toISOString());
-        fd.append('_gotcha','');
+        fd.append('_gotcha',document.getElementById('websiteTrap').value);
         const response=await fetch(CONFIG.formspreeEndpoint,{method:'POST',headers:{'Accept':'application/json'},body:fd});
         let result={};try{result=await response.json();}catch(e){}
         if(!response.ok){
