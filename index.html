@@ -427,7 +427,7 @@
       if(a.availability)lines.push('Availability: '+a.availability);
       if(a.shiftTravel)lines.push('Shifts / travel: '+a.shiftTravel);
       if(a.pay)lines.push('Current pay (optional): '+a.pay);
-      return lines.join('\\n');
+      return lines.join('\n');
     }
     async function copyJobSummary(){
       const text=jobSummaryText();
