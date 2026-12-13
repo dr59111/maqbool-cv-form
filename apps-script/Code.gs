@@ -141,7 +141,7 @@ function doPost(e) {
       lock.releaseLock();
     }
 
-    return resultPage_(requestId, true, 'Your CV information has been recorded in the form owner’s Google Sheet. An email notification has been sent by Google Apps Script.');
+    return resultPage_(requestId, true, 'Your CV information has been recorded in the form owner’s Google Sheet. The owner’s email notification has been queued by Google Apps Script.');
   } catch (err) {
     return resultPage_(requestId, false, cleanText_(err && err.message ? err.message : 'The submission could not be processed.', 500));
   }
