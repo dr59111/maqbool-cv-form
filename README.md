@@ -67,7 +67,7 @@ Do not use the test deployment URL ending in `/dev` for the public website.
 
 ### Important public-endpoint warning
 
-Anyone who obtains the `/exec` URL can attempt to send data to the script. The endpoint is public and is **not a password or secret**. The script includes basic field checks, a hidden honeypot, a maximum payload size, a per-email rate limit and duplicate-request handling. These measures reduce casual abuse; they do not eliminate spam, automated attacks, quota exhaustion or deliberate misuse. Monitor your Sheet and Apps Script execution log. If abuse occurs, disable the deployment and investigate before re-enabling it.
+Anyone who obtains the `/exec` URL can attempt to send data to the script. The endpoint is public and is **not a password or secret**. The script includes basic field checks, a hidden honeypot, a maximum payload size, a per-contact rate limit (email when supplied, otherwise phone) and duplicate-request handling. These measures reduce casual abuse; they do not eliminate spam, automated attacks, quota exhaustion or deliberate misuse. Monitor your Sheet and Apps Script execution log. If abuse occurs, disable the deployment and investigate before re-enabling it.
 
 The script runs as you, so accepted requests use your Google authorisation and can consume your Apps Script, Sheets and Gmail/MailApp quotas. Keep the Sheet private, secure your Google account with two-step verification, and only grant Sheet access to people who need it.
 
