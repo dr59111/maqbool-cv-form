@@ -98,6 +98,7 @@
       mobileView: 'form',
       submitting: false,
       sent: false,
+      pendingRequestId: '',
       consent: false,
       errors: {},
       data: freshData()
@@ -126,7 +127,7 @@
     function notify(message){document.getElementById('globalStatus').textContent=message;}
     function saveLocal(){
       try{
-        localStorage.setItem(STORAGE_KEY,JSON.stringify({data:state.data,sent:state.sent}));
+        localStorage.setItem(STORAGE_KEY,JSON.stringify({data:state.data,sent:state.sent,pendingRequestId:state.pendingRequestId}));
         document.getElementById('saveState').textContent='Saved on this device';
         return true;
       }catch(e){
@@ -175,6 +176,7 @@
             state.data.jobs=Array.isArray(savedData.jobs)?savedData.jobs:[];
             state.data.education=Array.isArray(savedData.education)?savedData.education:[];
             state.sent=Boolean(parsed.sent);
+            state.pendingRequestId=String(parsed.pendingRequestId||'');
           }
           document.getElementById('saveState').textContent='Saved details restored';
         }else if(migrateLegacy()){
@@ -276,6 +278,7 @@
           let value=el.type==='checkbox'?el.checked:el.value;
           setPath(state.data,el.getAttribute('data-path'),value);
           if(state.sent)state.sent=false;
+          state.pendingRequestId='';
           if(el.getAttribute('data-path')==='personal.email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){state.errors['personal.email']='Enter a valid email address or leave it blank.';}
           else if(el.getAttribute('data-path')==='personal.email'){delete state.errors['personal.email'];}
           saveLocal();updatePreview();updateProgress();
@@ -293,6 +296,7 @@
       const b=event.currentTarget,kind=b.dataset.kind,action=b.dataset.action,index=Number(b.dataset.index);
       const list=state.data[kind];
       if(state.sent)state.sent=false;
+      state.pendingRequestId='';
       if(action==='add'){
         if(kind==='jobs')list.push({id:uid(),title:'',employer:'',location:'',startDate:'',endDate:'',current:false,duties:''});
         if(kind==='education')list.push({id:uid(),qualification:'',institution:'',year:'',details:''});
@@ -448,7 +452,7 @@
     }
     async function postToAppsScript(payload){
       return new Promise(function(resolve,reject){
-        const requestId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('cv-'+Date.now()+'-'+uid()+'-'+uid());
+        const requestId=payload.requestId||(window.crypto&&crypto.randomUUID?crypto.randomUUID():('cv-'+Date.now()+'-'+uid()+'-'+uid()));
         payload.requestId=requestId;
         const frame=document.createElement('iframe');
         frame.name='cv-submit-'+requestId;
@@ -489,8 +493,10 @@
       state.submitting=true;state.submitError='';renderStep();
       const submitButton=document.getElementById('submitBtn');if(submitButton)submitButton.disabled=true;
       try{
+        if(!state.pendingRequestId)state.pendingRequestId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('cv-'+Date.now()+'-'+uid()+'-'+uid());
+        saveLocal();
         const payload={
-          requestId:'',
+          requestId:state.pendingRequestId,
           submittedAt:new Date().toISOString(),
           candidateName:state.data.personal.fullName||'',
           email:state.data.personal.email||'',
@@ -501,7 +507,7 @@
           consentAt:new Date().toISOString()
         };
         const result=await postToAppsScript(payload);
-        state.sent=true;state.submitting=false;state.submitError='';saveLocal();renderStep();
+        state.sent=true;state.pendingRequestId='';state.submitting=false;state.submitError='';saveLocal();renderStep();
         notify(result.message||'Google confirmed that your CV details were recorded.');
       }catch(error){
         state.submitting=false;
@@ -519,7 +525,7 @@
     document.getElementById('clearBtn').addEventListener('click',function(){
       if(!confirm('Clear all saved CV information from this browser? This cannot be undone. Download a copy first if you need one.'))return;
       try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(LEGACY_KEY);}catch(e){}
-      state.data=freshData();state.step=0;state.consent=false;state.sent=false;state.submitError='';state.errors={};
+      state.data=freshData();state.step=0;state.consent=false;state.sent=false;state.pendingRequestId='';state.submitError='';state.errors={};
       saveLocal();renderStep();updatePreview();updateProgress();notify('Saved information cleared from this browser.');
     });
     document.getElementById('stepPanel').addEventListener('click',function(event){
