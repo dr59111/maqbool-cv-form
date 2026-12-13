@@ -83,10 +83,10 @@
   <script>
     'use strict';
 
-    // Create a Formspree form, then paste its public endpoint here.
-    // The endpoint identifies the form; never put an API key or password here.
+    // Public Apps Script web-app URL only. Never put Google credentials here.
+    // Configure the matching private Script Properties in Google Apps Script.
     const CONFIG = {
-      formspreeEndpoint: '',
+      appsScriptEndpoint: '',
       formOwnerLabel: 'the CV form owner'
     };
 
@@ -254,12 +254,12 @@
       }else{
         body=stepHeader('Step 6 of 6','Review your CV and consent','Check every section carefully. Use Edit to return to a step. Nothing is sent until you tick the consent box and confirm submission.')+
           '<div class="inline-note">Review the complete CV in the Live CV preview panel before submitting. On a phone, tap the Live CV preview tab above to view the full document.</div><div class="review-list">'+reviewRow('Personal details',0,Boolean(p.fullName && (p.phone||p.email)))+reviewRow('Profile and skills',1,Boolean(d.profile||d.skills.length))+reviewRow('Employment history',2,d.jobs.length>0)+reviewRow('Education and qualifications',3,d.education.length>0)+reviewRow('Additional information',4,Boolean(a.drivingLicence||a.fltLicence||a.otherTraining||a.rightToWork||a.availability||a.shiftTravel||a.pay))+'</div>'+
-          '<div class="privacy-box"><strong>What will be sent:</strong> the information you entered in this form, including contact details, employment history, skills, qualifications and any optional job-matching details. A CV text version is included so the recipient can review it easily.<br><strong>Who receives it:</strong> the CV form owner, through the configured Formspree account and its submission dashboard. Email notifications go to the address verified in that account.<br><strong>Why:</strong> to prepare and review your CV and, where relevant, match you with suitable roles. Your information is not published on this website or shown to other applicants.<br><strong>Local saving:</strong> before submission, answers are saved only in this browser on this device. That local copy is not backed up or sent automatically. After submission, Formspree processes and stores the submission according to its own service terms and retention settings.</div>'+
+          '<div class="privacy-box"><strong>What will be sent:</strong> the information you entered in this form, including contact details, employment history, skills, qualifications and any optional job-matching details. A CV text version is included so the recipient can review it easily.<br><strong>Who receives it:</strong> the CV form owner, to the CV form owner’s private Google Sheet. An email notification is sent to the recipient configured in the owner’s Apps Script settings.<br><strong>Why:</strong> to prepare and review your CV and, where relevant, match you with suitable roles. Your information is not published on this website or shown to other applicants.<br><strong>Local saving:</strong> before submission, answers are saved only in this browser on this device. That local copy is not backed up or sent automatically. After you confirm submission, the details are sent to the owner’s Google Apps Script web app, recorded in a private Google Sheet, and used to send an email notification. Google processes this information under the owner’s Google account and service settings.</div>'+
           '<label class="checkline"><input id="consentCheck" type="checkbox" '+(state.consent?'checked':'')+'><span>I have reviewed the information and consent to sending the details above to the CV form owner for CV preparation and relevant job matching. I understand I can request a correction or deletion by contacting the person who shared this form with me.</span></label>'+
           '<div class="notice '+(state.sent?'show success-notice':'')+'" id="submitSuccess" role="status">Your submission has been received by the submission service. The form owner can now review it. Keep a copy of your CV if you need one.</div>'+
           '<div class="notice '+(state.submitError?'show error-notice':'')+'" id="submitError" role="alert">'+escapeHtml(state.submitError||'')+'</div>'+
-          '<div class="notice '+(!CONFIG.formspreeEndpoint?'show info-notice':'')+'" id="notConfigured">Online submission has not been connected yet. You can review and export your CV, but Submit will remain unavailable until the form owner adds their Formspree endpoint.</div>'+
-          '<div class="field" style="margin-top:14px"><button class="btn btn-primary" id="submitBtn" type="button" '+(!CONFIG.formspreeEndpoint||state.submitting||state.sent?'disabled':'')+'>'+(state.submitting?'Submitting…':state.sent?'Submitted':'Review consent and submit')+'</button><span class="hint">You will be asked to confirm once more before any information is transmitted.</span></div>';
+          '<div class="notice '+(!CONFIG.appsScriptEndpoint?'show info-notice':'')+'" id="notConfigured">Online submission has not been connected yet. You can review and export your CV, but Submit will remain unavailable until the form owner configures the Google Apps Script web-app URL.</div>'+
+          '<div class="field" style="margin-top:14px"><button class="btn btn-primary" id="submitBtn" type="button" '+(!CONFIG.appsScriptEndpoint||state.submitting||state.sent?'disabled':'')+'>'+(state.submitting?'Submitting…':state.sent?'Submitted':'Review consent and submit')+'</button><span class="hint">You will be asked to confirm once more before any information is transmitted.</span></div>';
       }
       panel.innerHTML=body+'<div class="nav-row">'+
         '<button class="btn btn-quiet" id="backBtn" type="button" '+(state.step===0?'disabled':'')+'>← Back</button>'+
@@ -446,37 +446,66 @@
       try{await navigator.clipboard.writeText(text);notify('CV text copied.');}
       catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();notify(ok?'CV text copied.':'Copy was blocked by this browser. Use Download text instead.');}
     }
+    async function postToAppsScript(payload){
+      return new Promise(function(resolve,reject){
+        const requestId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('cv-'+Date.now()+'-'+uid()+'-'+uid());
+        payload.requestId=requestId;
+        const frame=document.createElement('iframe');
+        frame.name='cv-submit-'+requestId;
+        frame.title='Secure submission response';
+        frame.setAttribute('aria-hidden','true');
+        frame.style.cssText='position:absolute;width:1px;height:1px;border:0;left:-10000px;top:-10000px';
+        const form=document.createElement('form');
+        form.method='POST';form.action=CONFIG.appsScriptEndpoint;form.target=frame.name;
+        form.acceptCharset='UTF-8';form.style.display='none';
+        function addField(name,value){const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.appendChild(input);}
+        addField('payload',JSON.stringify(payload));
+        addField('website',document.getElementById('websiteTrap').value);
+        let finished=false;
+        const cleanup=function(){window.removeEventListener('message',onMessage);clearTimeout(timer);form.remove();frame.remove();};
+        const finish=function(fn,value){if(finished)return;finished=true;cleanup();fn(value);};
+        const onMessage=function(event){
+          const data=event.data;
+          if(!data||data.type!=='maqbool-cv-submit-result'||data.requestId!==requestId)return;
+          if(data.ok)finish(resolve,data);
+          else finish(reject,new Error(data.message||'Google Apps Script could not confirm the submission. Your answers remain saved; retry is available.'));
+        };
+        window.addEventListener('message',onMessage);
+        const timer=setTimeout(function(){finish(reject,new Error('No confirmation arrived from Google within 75 seconds. The Sheet may or may not have received the request. Your answers remain saved. Check with the form owner before retrying if you are unsure.'));},75000);
+        document.body.appendChild(frame);document.body.appendChild(form);
+        try{form.submit();}catch(error){finish(reject,new Error('The browser could not send the submission. Your answers remain saved.'));}
+      });
+    }
+
     async function submitForm(){
       if(state.submitting||state.sent)return;
-      if(!CONFIG.formspreeEndpoint || !/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(CONFIG.formspreeEndpoint)){
-        state.submitError='Online submission is not configured. The form owner must add a valid Formspree form endpoint first.';renderStep();return;
+      if(!CONFIG.appsScriptEndpoint || !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(CONFIG.appsScriptEndpoint)){
+        state.submitError='Online submission is not configured. The form owner must add the deployed Google Apps Script web-app URL.';renderStep();return;
       }
       if(!state.consent){state.submitError='Please tick the consent box before submitting.';renderStep();return;}
       if(!validateStep(0)){goStep(0);return;}
-      const confirmed=confirm('Confirm submission? Your CV information and optional job-matching details will now be sent securely over HTTPS to the configured Formspree account for the CV form owner to review. No information has been sent yet.');
+      const confirmed=confirm('Confirm submission? Your contact details, CV information and optional job-matching details will be sent to the CV form owner’s Google Sheet and used to send an email notification. No information has been sent yet.');
       if(!confirmed)return;
       state.submitting=true;state.submitError='';renderStep();
       const submitButton=document.getElementById('submitBtn');if(submitButton)submitButton.disabled=true;
       try{
-        const fd=new FormData();
-        fd.append('_subject','New UK CV submission: '+(state.data.personal.fullName||'Candidate'));
-        fd.append('Candidate name',state.data.personal.fullName||'');
-        fd.append('Reply email',state.data.personal.email||'');
-        fd.append('Phone number',state.data.personal.phone||'');
-        fd.append('CV text',cvText());
-        fd.append('Full form data (JSON)',JSON.stringify(state.data,null,2));
-        fd.append('Consent','Yes - '+new Date().toISOString());
-        fd.append('_gotcha',document.getElementById('websiteTrap').value);
-        const response=await fetch(CONFIG.formspreeEndpoint,{method:'POST',headers:{'Accept':'application/json'},body:fd});
-        let result={};try{result=await response.json();}catch(e){}
-        if(!response.ok){
-          let message='The submission service did not accept the details (HTTP '+response.status+'). Your answers are still saved on this device.';
-          if(result.errors&&result.errors.length)message=result.errors.map(function(x){return x.message;}).join(' ');
-          throw new Error(message);
-        }
-        state.sent=true;state.submitting=false;state.submitError='';saveLocal();renderStep();notify('The submission service confirmed receipt.');
+        const payload={
+          requestId:'',
+          submittedAt:new Date().toISOString(),
+          candidateName:state.data.personal.fullName||'',
+          email:state.data.personal.email||'',
+          phone:state.data.personal.phone||'',
+          cvText:cvText(),
+          formData:state.data,
+          consent:true,
+          consentAt:new Date().toISOString()
+        };
+        const result=await postToAppsScript(payload);
+        state.sent=true;state.submitting=false;state.submitError='';saveLocal();renderStep();
+        notify(result.message||'Google confirmed that your CV details were recorded.');
       }catch(error){
-        state.submitting=false;state.submitError=(error&&error.message)?error.message:'A network error prevented confirmation. Your answers remain saved. Check your connection and retry.';
+        state.submitting=false;
+        state.submitError=(error&&error.message)?error.message:'Google did not confirm receipt. Your answers remain saved. Check your connection and retry.';
         renderStep();notify('Submission was not confirmed. Your saved answers have been kept.');
       }
     }
