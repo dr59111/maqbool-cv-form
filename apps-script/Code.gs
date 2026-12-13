@@ -89,8 +89,11 @@ function doPost(e) {
       // notification for the existing row instead of adding another row.
       var existing = findRequestRow_(sheet, requestId);
       var rowNumber;
+      var alreadyNotified = false;
       if (existing) {
         rowNumber = existing;
+        var previousStatus = String(sheet.getRange(rowNumber, 10).getValues()[0][0] || '');
+        alreadyNotified = previousStatus.indexOf('Notification sent to MailApp') === 0;
       } else {
         enforceRateLimit_(email);
         var now = new Date();
@@ -112,7 +115,7 @@ function doPost(e) {
         rowNumber = sheet.getLastRow();
       }
 
-      try {
+      if (!alreadyNotified) try {
         var subject = 'New CV submission: ' + candidateName;
         var body = [
           'A CV form submission has been recorded in your private Google Sheet.',
