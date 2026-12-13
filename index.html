@@ -68,7 +68,7 @@
       </div>
       <aside class="right-col" id="rightCol">
         <section class="preview-card" aria-label="Live CV preview">
-          <div class="preview-head"><div><h2>Live CV preview</h2><span>Only completed CV sections appear here.</span></div><div class="preview-tools"><button class="btn btn-small" id="printBtn" type="button">Print / Save PDF</button><button class="btn btn-small" id="textBtn" type="button">Download text</button><button class="btn btn-small" id="copyBtn" type="button">Copy CV text</button></div></div>
+          <div class="preview-head"><div><h2>Live CV preview</h2><span>Only completed CV sections appear here.</span></div><div class="preview-tools"><button class="btn btn-small" id="printBtn" type="button">Print / Save PDF</button><button class="btn btn-small" id="textBtn" type="button">Download text</button><button class="btn btn-small" id="copyBtn" type="button">Copy CV text</button><button class="btn btn-small" id="copySummaryBtn" type="button">Copy job summary</button></div></div>
           <article class="cv-paper" id="cvPreview" aria-label="CV document preview"><p class="cv-empty">Your CV preview will appear here as you add information.</p></article>
         </section>
       </aside>
@@ -407,6 +407,33 @@
       document.getElementById('textBtn').disabled=!text;
       document.getElementById('copyBtn').disabled=!text;
     }
+    function jobSummaryText(){
+      const d=state.data,p=d.personal,a=d.additional,lines=[];
+      lines.push('Candidate job summary'+(p.fullName?' — '+p.fullName:''));
+      const contact=[p.phone,p.email,p.city].filter(Boolean).join(' | ');
+      if(contact)lines.push('Contact: '+contact);
+      if(d.profile.trim())lines.push('Profile: '+d.profile.trim());
+      if(d.skills.length)lines.push('Skills: '+d.skills.filter(Boolean).join(', '));
+      d.jobs.forEach(function(j,i){
+        const heading=[j.title,j.employer].filter(Boolean).join(' at ');
+        if(heading)lines.push('Employment '+(i+1)+': '+heading+' '+[j.startDate,j.current?'Present':j.endDate].filter(Boolean).join(' – '));
+        if(j.duties)lines.push('Duties: '+j.duties);
+      });
+      d.education.forEach(function(e){const line=[e.qualification,e.institution,e.year].filter(Boolean).join(' | ');if(line)lines.push('Education: '+line);});
+      if(a.drivingLicence)lines.push('Driving licence: '+a.drivingLicence);
+      if(a.fltLicence)lines.push('FLT: '+a.fltLicence);
+      if(a.otherTraining)lines.push('Other training: '+a.otherTraining);
+      if(a.rightToWork)lines.push('Right to work: '+a.rightToWork);
+      if(a.availability)lines.push('Availability: '+a.availability);
+      if(a.shiftTravel)lines.push('Shifts / travel: '+a.shiftTravel);
+      if(a.pay)lines.push('Current pay (optional): '+a.pay);
+      return lines.join('\\n');
+    }
+    async function copyJobSummary(){
+      const text=jobSummaryText();
+      try{await navigator.clipboard.writeText(text);notify('Optional job summary copied. You can paste it into WhatsApp if you choose.');}
+      catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();notify(ok?'Optional job summary copied.':'Copy was blocked by this browser.');}
+    }
     function downloadText(){
       const text=cvText();if(!text){notify('Add some CV details before downloading.');return;}
       const blob=new Blob([text+'\n'],{type:'text/plain;charset=utf-8'});
@@ -459,6 +486,7 @@
     document.getElementById('printBtn').addEventListener('click',function(){window.print();});
     document.getElementById('textBtn').addEventListener('click',downloadText);
     document.getElementById('copyBtn').addEventListener('click',copyText);
+    document.getElementById('copySummaryBtn').addEventListener('click',copyJobSummary);
     document.getElementById('clearBtn').addEventListener('click',function(){
       if(!confirm('Clear all saved CV information from this browser? This cannot be undone. Download a copy first if you need one.'))return;
       try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(LEGACY_KEY);}catch(e){}
