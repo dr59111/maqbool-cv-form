@@ -379,7 +379,7 @@
     function cvHtml(){
       const d=state.data,p=d.personal,sections=[];
       const contact=[p.city,p.phone,p.email].filter(Boolean).map(escapeHtml).join(' · ');
-      let out='<h1>'+escapeHtml(p.fullName||'')+'</h1>'+(contact?'<div class="cv-contact">'+contact+'</div>':'');
+      let out=(p.fullName.trim()?'<h1>'+escapeHtml(p.fullName)+'</h1>':'')+(contact?'<div class="cv-contact">'+contact+'</div>':'');
       function section(title,html){if(html)sections.push('<section class="cv-section"><h2>'+title+'</h2>'+html+'</section>');}
       if(d.profile.trim())section('Professional Profile','<p>'+escapeHtml(d.profile.trim())+'</p>');
       const skills=d.skills.map(function(s){return String(s).trim();}).filter(Boolean);
