@@ -126,7 +126,7 @@
     function notify(message){document.getElementById('globalStatus').textContent=message;}
     function saveLocal(){
       try{
-        localStorage.setItem(STORAGE_KEY,JSON.stringify(state.data));
+        localStorage.setItem(STORAGE_KEY,JSON.stringify({data:state.data,sent:state.sent}));
         document.getElementById('saveState').textContent='Saved on this device';
         return true;
       }catch(e){
@@ -166,13 +166,15 @@
         if(raw){
           const parsed=JSON.parse(raw);
           if(parsed && typeof parsed==='object'){
+            const savedData=parsed.data && typeof parsed.data==='object' ? parsed.data : parsed;
             const base=freshData();
-            state.data=Object.assign(base,parsed);
-            state.data.personal=Object.assign(base.personal,parsed.personal||{});
-            state.data.additional=Object.assign(base.additional,parsed.additional||{});
-            state.data.skills=Array.isArray(parsed.skills)?parsed.skills:[];
-            state.data.jobs=Array.isArray(parsed.jobs)?parsed.jobs:[];
-            state.data.education=Array.isArray(parsed.education)?parsed.education:[];
+            state.data=Object.assign(base,savedData);
+            state.data.personal=Object.assign(base.personal,savedData.personal||{});
+            state.data.additional=Object.assign(base.additional,savedData.additional||{});
+            state.data.skills=Array.isArray(savedData.skills)?savedData.skills:[];
+            state.data.jobs=Array.isArray(savedData.jobs)?savedData.jobs:[];
+            state.data.education=Array.isArray(savedData.education)?savedData.education:[];
+            state.sent=Boolean(parsed.sent);
           }
           document.getElementById('saveState').textContent='Saved details restored';
         }else if(migrateLegacy()){
@@ -273,6 +275,7 @@
         el.addEventListener(eventName,function(){
           let value=el.type==='checkbox'?el.checked:el.value;
           setPath(state.data,el.getAttribute('data-path'),value);
+          if(state.sent)state.sent=false;
           if(el.getAttribute('data-path')==='personal.email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){state.errors['personal.email']='Enter a valid email address or leave it blank.';}
           else if(el.getAttribute('data-path')==='personal.email'){delete state.errors['personal.email'];}
           saveLocal();updatePreview();updateProgress();
@@ -289,6 +292,7 @@
     function handleEntryAction(event){
       const b=event.currentTarget,kind=b.dataset.kind,action=b.dataset.action,index=Number(b.dataset.index);
       const list=state.data[kind];
+      if(state.sent)state.sent=false;
       if(action==='add'){
         if(kind==='jobs')list.push({id:uid(),title:'',employer:'',location:'',startDate:'',endDate:'',current:false,duties:''});
         if(kind==='education')list.push({id:uid(),qualification:'',institution:'',year:'',details:''});
