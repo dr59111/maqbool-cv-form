@@ -1,720 +1,479 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Professional CV Profile | Maqbool Tufail</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081526">
+  <meta name="description" content="A private, guided UK CV information form with a live CV preview.">
+  <title>UK CV Builder | Private Candidate Form</title>
   <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-
-    /* UK professional recruitment style */
-    :root { color-scheme: light; }
-    body { background: #f3f5f8 !important; color: #172638 !important; }
-    header {
-      background: #14283f !important;
-      border-bottom: 3px solid #9b2638 !important;
-      color: #fff !important;
-      box-shadow: 0 3px 14px rgba(15,35,55,.12) !important;
-      backdrop-filter: none !important;
-    }
-    header h1 { color: #fff !important; letter-spacing: -.025em !important; }
-    header p, header .text-slate-500, header .text-slate-600 { color: #d6e0e9 !important; }
-    header #clearBtn { color: #f1f5f9 !important; border-color: #607286 !important; background: transparent !important; }
-    header #clearBtn:hover { color: #fff !important; border-color: #e5aab2 !important; background: rgba(255,255,255,.07) !important; }
-    #progressBar { background: #557b9e !important; box-shadow: none !important; }
-    main form > section, main > section {
-      background: #fff !important;
-      border: 1px solid #dce2e8 !important;
-      border-radius: .65rem !important;
-      box-shadow: 0 2px 8px rgba(20,40,63,.045) !important;
-      transition: border-color .15s ease, box-shadow .15s ease !important;
-    }
-    main form > section:hover, main > section:hover {
-      transform: none !important;
-      border-color: #a9bacb !important;
-      box-shadow: 0 4px 12px rgba(20,40,63,.07) !important;
-    }
-    main form > section > label, main form > section > span { color: #1b3047 !important; }
-    input:not([type=radio]):not([type=checkbox]), textarea, select {
-      background: #fff !important;
-      border: 1px solid #cbd4de !important;
-      border-radius: .4rem !important;
-      box-shadow: none !important;
-    }
-    input:focus, textarea:focus, select:focus {
-      border-color: #557b9e !important;
-      box-shadow: 0 0 0 3px rgba(85,123,158,.13) !important;
-    }
-    label:has(input[type=radio]), label:has(input[type=checkbox]) {
-      background: #fafbfd !important;
-      border-radius: .45rem !important;
-    }
-    label:has(input:checked) {
-      border-color: #557b9e !important;
-      background: #f0f5f9 !important;
-      box-shadow: inset 0 0 0 1px rgba(85,123,158,.1) !important;
-    }
-    .duty-chip { border-radius: .35rem !important; }
-    #copyWhatsappBtn {
-      background: #1d4b70 !important;
-      border-radius: .45rem !important;
-      box-shadow: none !important;
-    }
-    #copyWhatsappBtn:hover { background: #163b59 !important; transform: none !important; }
-    #downloadTxtBtn { border: 1px solid #cbd4de !important; border-radius: .45rem !important; }
-    #togglePreviewBtn { color: #1d4b70 !important; }
-    #previewBox { max-height: 22rem; overflow: auto; border-radius: .45rem !important; }
-    .future-hero {
-      padding: 1.45rem !important;
-      border-radius: .65rem !important;
-      color: #fff !important;
-      background: #fff !important;
-      border: 1px solid #dce2e8 !important;
-      border-top: 4px solid #9b2638 !important;
-      box-shadow: 0 2px 8px rgba(20,40,63,.045) !important;
-    }
-    .future-hero:after { display: none !important; }
-    .future-kicker { color: #9b2638 !important; letter-spacing: .12em !important; }
-    .future-hero h2 { color: #172f48 !important; font-size: 1.45rem !important; letter-spacing: -.025em !important; }
-    .future-hero p { color: #526477 !important; font-size: .85rem !important; }
-    .privacy-note {
-      background: #f4f7fa !important;
-      border: 1px solid #dce4eb !important;
-      border-radius: .45rem !important;
-      color: #43566a !important;
-      font-size: .75rem !important;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-
-    body {
-      background:
-        radial-gradient(ellipse at 12% 0%, rgba(34,211,238,.16), transparent 34rem),
-        radial-gradient(ellipse at 92% 12%, rgba(99,102,241,.12), transparent 30rem),
-        #f4f7fb;
-      color: #102033;
-    }
-    header {
-      background: rgba(8, 19, 38, .94) !important;
-      border-bottom: 1px solid rgba(103,232,249,.22) !important;
-      color: #f8fafc;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 12px 35px rgba(2, 8, 23, .18);
-    }
-    header h1 { color: #f8fafc !important; letter-spacing: -.035em; }
-    header p, header .text-slate-500, header .text-slate-600 { color: #b7c8dc !important; }
-    header #clearBtn { color: #d5e6f6; border-color: rgba(148,163,184,.35); background: rgba(255,255,255,.05); }
-    header #clearBtn:hover { color: #fecdd3; border-color: rgba(251,113,133,.5); }
-    #progressBar { background: linear-gradient(90deg,#22d3ee,#818cf8) !important; box-shadow: 0 0 14px rgba(34,211,238,.45); }
-    main { padding-bottom: 1.5rem; }
-    main form > section, main > section {
-      border: 1px solid rgba(148,163,184,.25) !important;
-      background: rgba(255,255,255,.88) !important;
-      border-radius: 1.15rem !important;
-      box-shadow: 0 10px 30px rgba(15,23,42,.055), inset 0 1px 0 rgba(255,255,255,.9);
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-    }
-    main form > section:hover, main > section:hover {
-      transform: translateY(-2px);
-      border-color: rgba(34,211,238,.45) !important;
-      box-shadow: 0 16px 34px rgba(15,23,42,.09);
-    }
-    main form > section > label, main form > section > span { letter-spacing: -.01em; }
-    input:not([type=radio]):not([type=checkbox]), textarea, select {
-      background: #fbfdff !important;
-      border-color: #d5dfeb !important;
-      border-radius: .8rem !important;
-      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
-    }
-    input:focus, textarea:focus, select:focus {
-      border-color: #0891b2 !important;
-      box-shadow: 0 0 0 3px rgba(6,182,212,.13) !important;
-      background: #fff !important;
-    }
-    label:has(input[type=radio]), label:has(input[type=checkbox]) {
-      background: rgba(248,251,255,.8);
-      transition: all .18s ease;
-    }
-    label:has(input:checked) {
-      border-color: #22b8cf !important;
-      background: #ecfeff !important;
-      box-shadow: inset 0 0 0 1px rgba(8,145,178,.12);
-    }
-    .duty-chip { border-radius: 999px; }
-    #copyWhatsappBtn {
-      background: linear-gradient(110deg,#0891b2,#2563eb) !important;
-      box-shadow: 0 8px 18px rgba(37,99,235,.2);
-    }
-    #copyWhatsappBtn:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    #downloadTxtBtn { border: 1px solid #dbe5ef; }
-    #previewBox { max-height: 22rem; overflow: auto; }
-    #clearConfirmBar > div { box-shadow: 0 10px 30px rgba(190,18,60,.08); }
-    .future-hero {
-      position: relative; overflow: hidden;
-      padding: 1.35rem; border-radius: 1.25rem;
-      color: #effaff;
-      background: linear-gradient(125deg,#081326 0%,#12314d 58%,#164e63 100%);
-      border: 1px solid rgba(103,232,249,.3);
-      box-shadow: 0 18px 40px rgba(8,19,38,.16);
-    }
-    .future-hero:after {
-      content: ""; position: absolute; width: 15rem; height: 15rem;
-      right: -5rem; top: -8rem; border-radius: 50%;
-      border: 1px solid rgba(103,232,249,.25);
-      box-shadow: 0 0 0 22px rgba(103,232,249,.035), 0 0 0 48px rgba(103,232,249,.025);
-      pointer-events: none;
-    }
-    .future-kicker { color: #67e8f9; font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-    .future-hero h2 { margin-top: .45rem; font-size: clamp(1.25rem,4vw,1.65rem); font-weight: 700; letter-spacing: -.04em; }
-    .future-hero p { margin-top: .4rem; max-width: 34rem; color: #c5d9e8; font-size: .82rem; line-height: 1.55; }
-    .privacy-note {
-      display: flex; gap: .55rem; align-items: flex-start;
-      margin-top: .8rem; padding: .75rem .85rem;
-      border: 1px solid rgba(103,232,249,.2); border-radius: .85rem;
-      background: rgba(8,19,38,.42); color: #c7e7f0; font-size: .72rem; line-height: 1.45;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-    @media (max-width: 420px) {
-      header .max-w-2xl { padding-top: .8rem; padding-bottom: .8rem; }
-      .future-hero { padding: 1.1rem; }
-    }
-
+    :root{color-scheme:dark;--bg:#071321;--panel:#0d1d30;--panel2:#10243a;--line:#213b55;--ink:#edf6ff;--muted:#a9bbce;--cyan:#54d8df;--teal:#2bb7b0;--danger:#ff9b9b;--good:#8de2bf;--radius:18px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behaviour:smooth}body{margin:0;background:radial-gradient(ellipse at 8% -10%,rgba(32,133,163,.2),transparent 36rem),radial-gradient(ellipse at 100% 10%,rgba(35,92,126,.18),transparent 32rem),var(--bg);color:var(--ink);line-height:1.5}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}a{color:var(--cyan)}:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+    .shell{width:min(1220px,100% - 32px);margin:auto}.topbar{position:sticky;top:0;z-index:20;background:rgba(7,19,33,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(84,216,223,.2)}
+    .top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{width:38px;height:38px;border:1px solid rgba(84,216,223,.5);border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:800;letter-spacing:-.08em;background:linear-gradient(145deg,rgba(84,216,223,.16),rgba(84,216,223,.03))}.brand-name{font-size:.92rem;font-weight:750;letter-spacing:.01em}.brand-sub{font-size:.72rem;color:var(--muted)}
+    .top-actions{display:flex;align-items:center;gap:9px}.save-state{font-size:.75rem;color:var(--muted);white-space:nowrap}.btn{border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:#132940;color:var(--ink);font-weight:650;font-size:.88rem;transition:background .16s,border-color .16s,transform .16s}.btn:hover:not(:disabled){background:#1a3852;border-color:#3d657e}.btn-primary{background:linear-gradient(110deg,#147e91,#167f83);border-color:#39b8bd;color:white}.btn-primary:hover:not(:disabled){background:linear-gradient(110deg,#1996a8,#15938e)}.btn-quiet{background:transparent}.btn-danger{border-color:#77414a;color:#ffd0d0;background:#351f2a}.btn-small{padding:7px 10px;font-size:.78rem}.btn-link{border:0;background:transparent;color:var(--cyan);padding:6px;font-weight:650}
+    .intro{padding:28px 0 18px}.eyebrow{font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;color:var(--cyan);font-weight:800}.intro h1{font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.1;letter-spacing:-.045em;margin:9px 0 10px;max-width:780px}.intro p{color:var(--muted);max-width:760px;margin:0}.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:18px}.info-card,.step-card,.preview-card,.welcome-card{background:linear-gradient(150deg,rgba(17,39,61,.96),rgba(10,27,44,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 45px rgba(0,0,0,.16)}.info-card{padding:15px 17px}.info-card strong{display:block;margin-bottom:4px;font-size:.88rem}.info-card p{font-size:.8rem;color:var(--muted);margin:0}.info-card .accent{color:var(--cyan)}
+    .progress-wrap{padding:12px 0 17px}.progress-top{display:flex;justify-content:space-between;gap:12px;font-size:.78rem;color:var(--muted);margin-bottom:8px}.progress-track{height:6px;background:#1b3046;border-radius:99px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#32aab8,var(--cyan));border-radius:99px;transition:width .22s ease}.step-dots{display:flex;gap:7px;margin-top:11px;overflow:auto;padding:2px 0 5px}.step-dot{border:1px solid var(--line);background:#0c1b2b;color:var(--muted);border-radius:99px;padding:6px 10px;font-size:.72rem;white-space:nowrap}.step-dot[aria-current=step]{background:#12384a;border-color:#348c9a;color:#e5fdff}.step-dot.done{color:var(--good);border-color:#326d64}
+    .workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:18px;align-items:start;padding-bottom:42px}.left-col,.right-col{min-width:0}.step-card{padding:clamp(17px,2.5vw,27px);min-height:480px}.step-heading{margin-bottom:20px}.step-heading .step-kicker{color:var(--cyan);font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.step-heading h2{font-size:1.4rem;letter-spacing:-.025em;margin:5px 0}.step-heading p{font-size:.86rem;color:var(--muted);margin:0}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{min-width:0;margin-bottom:15px}.field.full{grid-column:1/-1}.field label,.group-label{display:block;font-size:.82rem;font-weight:700;margin-bottom:6px}.optional{font-weight:500;color:var(--muted);font-size:.72rem}.required{color:#7ce5e7}.field input,.field textarea,.field select,.entry input,.entry textarea{width:100%;border:1px solid #34506a;border-radius:10px;background:#081727;color:var(--ink);padding:11px 12px;min-height:44px}.field textarea,.entry textarea{min-height:100px;resize:vertical}.field input::placeholder,.field textarea::placeholder,.entry input::placeholder,.entry textarea::placeholder{color:#71869a}.field input:focus,.field textarea:focus,.field select:focus,.entry input:focus,.entry textarea:focus{border-color:var(--cyan);outline:3px solid rgba(84,216,223,.13)}.hint{font-size:.73rem;color:var(--muted);margin:5px 0 0}.error{display:block;min-height:0;color:var(--danger);font-size:.74rem;margin-top:5px}.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:#d76d79}.checkline{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:11px;background:rgba(5,17,29,.45);font-size:.82rem}.checkline input{width:18px;height:18px;flex:0 0 auto;margin-top:2px;accent-color:#35c4c8}.entry-list{display:grid;gap:12px}.entry{border:1px solid #29435d;background:rgba(5,18,31,.55);border-radius:14px;padding:14px}.entry-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.entry-title{font-size:.85rem;font-weight:750;color:#dffaff}.entry-tools{display:flex;gap:5px;flex-wrap:wrap}.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.entry .field{margin:0}.entry .field label{font-size:.74rem;color:#c5d6e6}.add-row{margin-top:12px}.inline-note{border-left:3px solid var(--cyan);padding:9px 12px;background:rgba(40,142,157,.1);color:#c8e5eb;font-size:.78rem;border-radius:0 9px 9px 0;margin:12px 0}
+    .nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:22px;padding-top:16px}.nav-right{display:flex;gap:9px}.review-list{display:grid;gap:9px}.review-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:rgba(4,16,27,.45)}.review-item span{font-size:.8rem}.review-item .status{font-size:.72rem;color:var(--muted)}.review-item .status.good{color:var(--good)}.review-item button{font-size:.75rem}
+    .preview-card{position:sticky;top:104px;overflow:hidden;background:#0b1a2b}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}.preview-head h2{font-size:.9rem;margin:0}.preview-head span{font-size:.7rem;color:var(--muted)}.preview-tools{display:flex;gap:6px;flex-wrap:wrap}.cv-paper{margin:14px;background:#fff;color:#202b36;border-radius:8px;padding:clamp(18px,2vw,28px);min-height:430px;box-shadow:0 8px 25px rgba(0,0,0,.2);font-family:Arial,Helvetica,sans-serif}.cv-paper h1{font-size:24px;line-height:1.15;margin:0 0 5px;color:#172b40;letter-spacing:-.4px}.cv-contact{font-size:10.5px;color:#475569;line-height:1.55;margin-bottom:17px;overflow-wrap:anywhere}.cv-section{margin:14px 0 0}.cv-section h2{font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:#173c56;border-bottom:1px solid #b9c8d4;padding-bottom:4px;margin:0 0 7px}.cv-section p{font-size:11px;line-height:1.5;margin:0 0 5px;white-space:pre-line}.cv-job{margin:0 0 10px}.cv-job-head{display:flex;justify-content:space-between;gap:10px;font-size:11px;font-weight:700}.cv-job-meta{font-size:10px;color:#526273;margin:2px 0 4px}.cv-job ul{margin:4px 0 0;padding-left:17px}.cv-job li{font-size:10.5px;line-height:1.45;margin:2px 0}.cv-empty{font-size:.78rem;color:#a9bbce;text-align:center;padding:20px 8px}
+    .welcome-card{padding:18px;margin-bottom:16px}.welcome-card h2{margin:0 0 6px;font-size:1rem}.welcome-card p{margin:0;color:var(--muted);font-size:.82rem}.welcome-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.welcome-list span{font-size:.72rem;border:1px solid #2c5266;border-radius:99px;padding:5px 9px;color:#c8e9ed;background:rgba(39,130,145,.1)}
+    .privacy-box{border:1px solid #2b5361;background:rgba(22,90,100,.12);border-radius:12px;padding:13px;color:#c9e6e9;font-size:.78rem;margin:14px 0}.privacy-box strong{color:#efffff}.notice{display:none;padding:12px 14px;border-radius:11px;margin:12px 0;font-size:.82rem}.notice.show{display:block}.notice.error-notice{background:#3a202a;border:1px solid #874653;color:#ffd5da}.notice.success-notice{background:#12352f;border:1px solid #347b69;color:#c9f7e7}.notice.info-notice{background:#102e43;border:1px solid #2b627a;color:#d2efff}.mobile-tabs{display:none;gap:8px;margin:0 0 12px}.mobile-tabs button{flex:1}.mobile-tabs button[aria-pressed=true]{border-color:#3c9ca7;background:#12394a;color:#e8ffff}
+    .footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:.72rem}.footer-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:900px){.workspace{grid-template-columns:1fr}.preview-card{position:static}.intro-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:650px){.shell{width:min(100% - 22px,700px)}.top-inner{padding:10px 0}.brand-sub{display:none}.save-state{display:none}.intro{padding-top:22px}.intro-grid{grid-template-columns:1fr}.workspace{padding-bottom:25px}.step-card{min-height:0}.mobile-tabs{display:flex}.right-col.mobile-hidden{display:none}.left-col.mobile-hidden{display:none}.field-grid,.entry-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.preview-head{align-items:flex-start;flex-direction:column}.preview-tools{width:100%}.preview-tools .btn{flex:1}.cv-paper{margin:9px;padding:18px}.nav-row{position:sticky;bottom:0;background:rgba(10,27,44,.97);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}.nav-row .btn{min-height:44px}.top-actions .btn{padding:8px 10px;font-size:.76rem}}
+    @media print{ @page{size:A4;margin:15mm}html,body{background:#fff!important;color:#111!important;margin:0!important}.topbar,.intro,.progress-wrap,.left-col,.mobile-tabs,.preview-head,.footer,.welcome-card,.preview-tools{display:none!important}.shell,.workspace,.right-col{display:block!important;width:100%!important;margin:0!important;padding:0!important}.preview-card{display:block!important;position:static!important;border:0!important;box-shadow:none!important;background:#fff!important}.cv-paper{display:block!important;margin:0!important;padding:0!important;min-height:0!important;box-shadow:none!important;border-radius:0!important;color:#111!important}.cv-paper h1{color:#111!important}.cv-section h2{color:#111!important;border-color:#555!important}.cv-contact,.cv-job-meta{color:#333!important}.cv-section,.cv-job{break-inside:avoid}.cv-empty{display:none!important}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen pb-16">
-  <!-- Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
-    <div class="max-w-2xl mx-auto px-4 py-4">
-      <div class="flex items-center justify-between gap-3">
-        <div>
-          <h1 class="text-lg sm:text-xl font-bold text-slate-900">Professional CV Profile | Maqbool Tufail</h1>
-          <p class="text-xs sm:text-sm text-slate-500">Employment history, skills and availability for UK job applications.</p>
-        </div>
-        <button id="clearBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-rose-600 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-rose-200 transition-colors shrink-0">
-          Clear Form
-        </button>
+<body>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">CV</div>
+        <div><div class="brand-name">UK CV Builder</div><div class="brand-sub">Private candidate information form</div></div>
       </div>
-      <!-- Progress bar -->
-      <div class="mt-3">
-        <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
-          <span id="progressLabel">0 of 11 sections filled</span>
-          <span id="progressPercent">0%</span>
-        </div>
-        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-          <div id="progressBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
+      <div class="top-actions"><span class="save-state" id="saveState" role="status" aria-live="polite">Not saved yet</span><button class="btn btn-quiet btn-small" id="clearBtn" type="button">Clear saved details</button></div>
     </div>
   </header>
 
-  <!-- In-page confirm bar for Clear Form -->
-  <div id="clearConfirmBar" class="hidden max-w-2xl mx-auto px-4 mt-4">
-    <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
-      <span class="text-sm text-rose-800 font-medium">Clear all answers in this form?</span>
-      <div class="flex gap-2">
-        <button id="confirmClearYes" type="button" class="px-3 py-1.5 text-xs font-semibold bg-rose-600 text-white rounded-lg hover:bg-rose-700">Yes, Clear</button>
-        <button id="confirmClearNo" type="button" class="px-3 py-1.5 text-xs font-semibold bg-white text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50">Cancel</button>
+  <div class="shell">
+    <section class="intro">
+      <div class="eyebrow">Candidate profile · UK applications</div>
+      <h1>Build a clear, professional CV. One step at a time.</h1>
+      <p>Share accurate information about your experience, skills and qualifications. Review a live CV preview, make corrections, then submit your details privately for CV preparation.</p>
+      <div class="intro-grid">
+        <div class="info-card"><strong>What you may need</strong><p>Your contact details, recent job dates and duties, education or training details, and any relevant licences. You can leave optional fields blank and return later on the same device.</p></div>
+        <div class="info-card"><strong><span class="accent">About 8–12 minutes</span> · Your information</strong><p>Progress is saved in this browser only. Nothing is sent until you review the information, tick consent and confirm submission. A configured submission service receives the details.</p></div>
       </div>
-    </div>
+    </section>
+
+    <section class="progress-wrap" aria-label="Form progress">
+      <div class="progress-top"><span id="progressLabel">Step 1 of 6 · Personal details</span><span id="progressPct">0% complete</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Form completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="step-dots" id="stepDots" aria-label="Form steps"></div>
+    </section>
+
+    <div class="mobile-tabs" aria-label="Choose view"><button class="btn" id="showFormBtn" type="button" aria-pressed="true">Form</button><button class="btn" id="showPreviewBtn" type="button" aria-pressed="false">Live CV preview</button></div>
+
+    <main class="workspace">
+      <div class="left-col" id="leftCol">
+        <section class="welcome-card">
+          <h2>Your details stay under your control</h2>
+          <p>Take your time. You can go back, edit entries, or close the page and resume later in this browser. Do not enter National Insurance numbers, passport numbers, bank details or other information that is not needed for a CV.</p>
+          <div class="welcome-list"><span>Live CV preview</span><span>Local autosave</span><span>UK CV format</span><span>PDF and text export</span></div>
+        </section>
+        <section class="step-card" id="stepPanel" aria-live="polite"></section>
+      </div>
+      <aside class="right-col" id="rightCol">
+        <section class="preview-card" aria-label="Live CV preview">
+          <div class="preview-head"><div><h2>Live CV preview</h2><span>Only completed CV sections appear here.</span></div><div class="preview-tools"><button class="btn btn-small" id="printBtn" type="button">Print / Save PDF</button><button class="btn btn-small" id="textBtn" type="button">Download text</button><button class="btn btn-small" id="copyBtn" type="button">Copy CV text</button></div></div>
+          <article class="cv-paper" id="cvPreview" aria-label="CV document preview"><p class="cv-empty">Your CV preview will appear here as you add information.</p></article>
+        </section>
+      </aside>
+    </main>
+
+    <div class="footer"><div class="footer-inner"><span>Private CV information form · UK English · No analytics are installed.</span><span>Local autosave is not a backup. Save a copy before clearing browser data.</span></div></div>
   </div>
 
-  <!-- Main Form -->
-  <main class="max-w-2xl mx-auto px-4 mt-5 space-y-4">
-    <section class="future-hero">
-      <div class="future-kicker">UK EMPLOYMENT PROFILE</div>
-      <h2>A clear profile for your next role.</h2>
-      <p>Provide accurate details for UK employers and recruitment agencies. Your information can be copied into a concise candidate summary.</p>
-      <div class="privacy-note"><span aria-hidden="true">◆</span><span><strong>Your privacy:</strong> Your answers are stored in this browser on this device only. They are not sent to an employer or uploaded to a server. Use a private device and save a copy before clearing browser data.</span></div>
-    </section>
-    <form id="cvForm" class="space-y-4" novalidate>
-
-      <!-- 1. Job Title -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <label for="jobTitle" class="block text-sm font-semibold text-slate-900">
-          1. Current Job Title at Shinco Racing Ltd
-        </label>
-        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Enter the job title shown by your employer, if known.</p>
-        <input id="jobTitle" type="text" placeholder="e.g. Stable Hand / Yard Operative / General Worker"
-          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
-      </section>
-
-      <!-- 2. Main Duties and Responsibilities -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <label for="dailyDuties" class="block text-sm font-semibold text-slate-900">
-          2. Daily Work / Duties
-        </label>
-        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Describe your regular duties. Select any examples that accurately reflect your work:</p>
-        <div class="flex flex-wrap gap-1.5 mb-2.5" id="dutyChips">
-          <button type="button" data-duty="Yard upkeep and cleaning" class="duty-chip text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200 transition-colors">+ Yard upkeep</button>
-          <button type="button" data-duty="Loading and unloading deliveries" class="duty-chip text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200 transition-colors">+ Loading/unloading</button>
-          <button type="button" data-duty="Managing feed, supplies, and stock" class="duty-chip text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200 transition-colors">+ Stock &amp; supplies</button>
-          <button type="button" data-duty="General repairs and site maintenance" class="duty-chip text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200 transition-colors">+ Repairs &amp; upkeep</button>
-          <button type="button" data-duty="Following health and safety rules" class="duty-chip text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200 transition-colors">+ Health &amp; safety</button>
-        </div>
-        <textarea id="dailyDuties" rows="3" placeholder="Write your daily duties here..."
-          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"></textarea>
-      </section>
-
-      <!-- 3. Driving Licence -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <span class="block text-sm font-semibold text-slate-900">3. UK Driving Licence</span>
-        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Select your current licence status:</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input type="radio" name="drivingLicence" value="Full UK Licence" class="accent-emerald-600 w-4 h-4" />
-            <span class="text-sm font-medium">Full UK Licence</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input type="radio" name="drivingLicence" value="Provisional" class="accent-emerald-600 w-4 h-4" />
-            <span class="text-sm font-medium">Provisional</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input type="radio" name="drivingLicence" value="None" class="accent-emerald-600 w-4 h-4" />
-            <span class="text-sm font-medium">None</span>
-          </label>
-        </div>
-        <div class="mt-3">
-          <label for="drivingPoints" class="block text-xs font-medium text-slate-600 mb-1">Categories / Penalty Points (if Full Licence)</label>
-          <input id="drivingPoints" type="text" placeholder="e.g. Category B (car), 0 points"
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
-        </div>
-      </section>
-
-      <!-- 4. Forklift Truck (FLT) Training / Certificate -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <span class="block text-sm font-semibold text-slate-900">4. Forklift (FLT) Licence</span>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2.5">
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input type="radio" name="fltLicence" value="Yes" class="accent-emerald-600 w-4 h-4" />
-            <span class="text-sm font-medium">Yes (Valid)</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input type="radio" name="fltLicence" value="Expired" class="accent-emerald-600 w-4 h-4" />
-            <span class="text-sm font-medium">Expired</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input type="radio" name="fltLicence" value="No" class="accent-emerald-600 w-4 h-4" />
-            <span class="text-sm font-medium">No</span>
-          </label>
-        </div>
-        <div class="mt-3">
-          <label for="fltType" class="block text-xs font-medium text-slate-600 mb-1">Forklift Type &amp; Expiry (if Yes or Expired)</label>
-          <input id="fltType" type="text" placeholder="e.g. Counterbalance / Reach, expires 2027"
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
-        </div>
-      </section>
-
-      <!-- 5. Other Certificates -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <label for="certificates" class="block text-sm font-semibold text-slate-900">
-          5. Additional Training and Certificates
-        </label>
-        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">e.g. Health &amp; Safety, Manual Handling, First Aid, CSCS (or type "None")</p>
-        <input id="certificates" type="text" placeholder="e.g. Manual Handling (2023), or None"
-          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
-      </section>
-
-      <!-- 6. Education and Qualifications -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <span class="block text-sm font-semibold text-slate-900">6. Highest Education</span>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-2.5">
-          <div class="sm:col-span-2">
-            <label for="educationQual" class="block text-xs font-medium text-slate-600 mb-1">Qualification &amp; School / College</label>
-            <input id="educationQual" type="text" placeholder="e.g. Matric / FA / GCSEs, School Name"
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
-          </div>
-          <div>
-            <label for="educationYear" class="block text-xs font-medium text-slate-600 mb-1">Year Completed</label>
-            <input id="educationYear" type="text" placeholder="e.g. 2005"
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. UK Right to Work -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <span class="block text-sm font-semibold text-slate-900">7. Right to Work in the UK</span>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5">
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input type="radio" name="rightToWork" value="British Citizen" class="accent-emerald-600 w-4 h-4" />
-            <span class="text-sm font-medium">British Citizen</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input type="radio" name="rightToWork" value="Settled Status / ILR" class="accent-emerald-600 w-4 h-4" />
-            <span class="text-sm font-medium">Settled Status / ILR</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input type="radio" name="rightToWork" value="Pre-Settled Status" class="accent-emerald-600 w-4 h-4" />
-            <span class="text-sm font-medium">Pre-Settled Status</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input type="radio" name="rightToWork" value="Other Visa" class="accent-emerald-600 w-4 h-4" />
-            <span class="text-sm font-medium">Other Visa</span>
-          </label>
-        </div>
-        <div class="mt-3">
-          <label for="visaNote" class="block text-xs font-medium text-slate-600 mb-1">Visa Details / Sponsorship Needed? (optional)</label>
-          <input id="visaNote" type="text" placeholder="e.g. No sponsorship needed"
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
-        </div>
-      </section>
-
-      <!-- 8. Notice Period -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <label for="noticePeriod" class="block text-sm font-semibold text-slate-900">
-          8. Notice Period / Availability
-        </label>
-        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">When could you realistically start a new role?</p>
-        <select id="noticePeriod"
-          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
-          <option value="">Select notice period...</option>
-          <option value="Immediate / Available now">Immediate / Available now</option>
-          <option value="1 week">1 week</option>
-          <option value="2 weeks">2 weeks</option>
-          <option value="1 month">1 month</option>
-          <option value="Other">Other</option>
-        </select>
-      </section>
-
-      <!-- 9. Shifts & Travel -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <span class="block text-sm font-semibold text-slate-900">9. Shift and Travel Availability</span>
-        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Select all shift patterns you are available to work:</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input id="shiftDay" type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" />
-            <span class="text-sm font-medium">Day shifts OK</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input id="shiftNight" type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" />
-            <span class="text-sm font-medium">Night shifts OK</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-            <input id="shiftWeekend" type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" />
-            <span class="text-sm font-medium">Weekends OK</span>
-          </label>
-        </div>
-        <div class="mt-3">
-          <label for="maxTravel" class="block text-xs font-medium text-slate-600 mb-1">Maximum Travel Time or Distance</label>
-          <input id="maxTravel" type="text" placeholder="e.g. Up to 30 mins by car / 15 miles"
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
-        </div>
-      </section>
-
-      <!-- 10. Contact Details -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <span class="block text-sm font-semibold text-slate-900">10. Contact Details</span>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5">
-          <div>
-            <label for="mobileNumber" class="block text-xs font-medium text-slate-600 mb-1">UK Mobile Number</label>
-            <input id="mobileNumber" type="tel" placeholder="e.g. 07..."
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
-          </div>
-          <div>
-            <label for="emailAddress" class="block text-xs font-medium text-slate-600 mb-1">Email Address</label>
-            <input id="emailAddress" type="email" placeholder="e.g. name@example.com"
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
-          </div>
-        </div>
-      </section>
-
-      <!-- 11. Current Pay (Optional - for job matching only) -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <span class="block text-sm font-semibold text-slate-900">11. Current Approximate Pay</span>
-        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Optional. This helps compare potential opportunities and is not normally included on a UK CV.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="currentPayAmount" class="block text-xs font-medium text-slate-600 mb-1">Amount (£)</label>
-            <input id="currentPayAmount" type="text" placeholder="e.g. £12.50 or £26,000"
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
-          </div>
-          <div>
-            <label for="currentPayPeriod" class="block text-xs font-medium text-slate-600 mb-1">Pay Type</label>
-            <select id="currentPayPeriod"
-              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
-              <option value="per hour">Per Hour</option>
-              <option value="per week">Per Week</option>
-              <option value="per year">Per Year</option>
-            </select>
-          </div>
-        </div>
-      </section>
-
-    </form>
-
-    <!-- Actions Card -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
-      <div class="flex flex-col sm:flex-row gap-2.5">
-        <button id="copyWhatsappBtn" type="button"
-          class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm py-3 px-4 rounded-xl transition-colors">
-          Copy Candidate Summary
-        </button>
-        <button id="downloadTxtBtn" type="button"
-          class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm py-3 px-4 rounded-xl transition-colors">
-          Download (.txt)
-        </button>
-      </div>
-      <div class="flex items-center justify-between">
-        <button id="togglePreviewBtn" type="button" class="text-xs font-medium text-emerald-700 hover:underline">
-          Preview Candidate Summary
-        </button>
-        <span id="toastMsg" class="text-xs font-medium text-emerald-700 opacity-0 transition-opacity duration-200"></span>
-      </div>
-      <pre id="previewBox" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 whitespace-pre-wrap font-sans"></pre>
-    </section>
-  </main>
+  <div class="sr-only" id="globalStatus" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = 'maqbool_cv_form_v1';
+    'use strict';
 
-    function getRadioVal(name) {
-      const el = document.querySelector('input[name="' + name + '"]:checked');
-      return el ? el.value : '';
-    }
+    // Create a Formspree form, then paste its public endpoint here.
+    // The endpoint identifies the form; never put an API key or password here.
+    const CONFIG = {
+      formspreeEndpoint: '',
+      formOwnerLabel: 'the CV form owner'
+    };
 
-    function setRadioVal(name, val) {
-      const radios = document.querySelectorAll('input[name="' + name + '"]');
-      radios.forEach(r => { r.checked = (r.value === val); });
-    }
+    const STORAGE_KEY = 'maqbool_cv_workflow_v2';
+    const LEGACY_KEY = 'maqbool_cv_form_v1';
+    const STEP_NAMES = ['Personal details','Profile & skills','Employment','Education','Additional details','Review & consent'];
+    const state = {
+      step: 0,
+      mobileView: 'form',
+      submitting: false,
+      sent: false,
+      consent: false,
+      errors: {},
+      data: freshData()
+    };
 
-    function collectData() {
+    function uid(){ return 'e' + Math.random().toString(36).slice(2,10); }
+    function freshData(){
       return {
-        jobTitle: document.getElementById('jobTitle').value.trim(),
-        dailyDuties: document.getElementById('dailyDuties').value.trim(),
-        drivingLicence: getRadioVal('drivingLicence'),
-        drivingPoints: document.getElementById('drivingPoints').value.trim(),
-        fltLicence: getRadioVal('fltLicence'),
-        fltType: document.getElementById('fltType').value.trim(),
-        certificates: document.getElementById('certificates').value.trim(),
-        educationQual: document.getElementById('educationQual').value.trim(),
-        educationYear: document.getElementById('educationYear').value.trim(),
-        rightToWork: getRadioVal('rightToWork'),
-        visaNote: document.getElementById('visaNote').value.trim(),
-        noticePeriod: document.getElementById('noticePeriod').value,
-        shiftDay: document.getElementById('shiftDay').checked,
-        shiftNight: document.getElementById('shiftNight').checked,
-        shiftWeekend: document.getElementById('shiftWeekend').checked,
-        maxTravel: document.getElementById('maxTravel').value.trim(),
-        mobileNumber: document.getElementById('mobileNumber').value.trim(),
-        emailAddress: document.getElementById('emailAddress').value.trim(),
-        currentPayAmount: document.getElementById('currentPayAmount').value.trim(),
-        currentPayPeriod: document.getElementById('currentPayPeriod').value
+        personal:{fullName:'',city:'',phone:'',email:''},
+        profile:'',
+        skills:[],
+        jobs:[],
+        education:[],
+        additional:{drivingLicence:'',fltLicence:'',otherTraining:'',rightToWork:'',availability:'',shiftTravel:'',pay:''}
       };
     }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
-      } catch (e) {}
-      updateProgress();
-      updatePreview();
+    function escapeHtml(value){
+      return String(value == null ? '' : value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});
     }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const d = JSON.parse(raw);
-        if (d.jobTitle) document.getElementById('jobTitle').value = d.jobTitle;
-        if (d.dailyDuties) document.getElementById('dailyDuties').value = d.dailyDuties;
-        if (d.drivingLicence) setRadioVal('drivingLicence', d.drivingLicence);
-        if (d.drivingPoints) document.getElementById('drivingPoints').value = d.drivingPoints;
-        if (d.fltLicence) setRadioVal('fltLicence', d.fltLicence);
-        if (d.fltType) document.getElementById('fltType').value = d.fltType;
-        if (d.certificates) document.getElementById('certificates').value = d.certificates;
-        if (d.educationQual) document.getElementById('educationQual').value = d.educationQual;
-        if (d.educationYear) document.getElementById('educationYear').value = d.educationYear;
-        if (d.rightToWork) setRadioVal('rightToWork', d.rightToWork);
-        if (d.visaNote) document.getElementById('visaNote').value = d.visaNote;
-        if (d.noticePeriod) document.getElementById('noticePeriod').value = d.noticePeriod;
-        document.getElementById('shiftDay').checked = Boolean(d.shiftDay);
-        document.getElementById('shiftNight').checked = Boolean(d.shiftNight);
-        document.getElementById('shiftWeekend').checked = Boolean(d.shiftWeekend);
-        if (d.maxTravel) document.getElementById('maxTravel').value = d.maxTravel;
-        if (d.mobileNumber) document.getElementById('mobileNumber').value = d.mobileNumber;
-        if (d.emailAddress) document.getElementById('emailAddress').value = d.emailAddress;
-        if (d.currentPayAmount) document.getElementById('currentPayAmount').value = d.currentPayAmount;
-        if (d.currentPayPeriod) document.getElementById('currentPayPeriod').value = d.currentPayPeriod;
-      } catch (e) {}
+    function getPath(obj,path){ return path.split('.').reduce(function(v,k){return v == null ? undefined : v[k];},obj); }
+    function setPath(obj,path,value){
+      const parts=path.split('.'); let target=obj;
+      for(let i=0;i<parts.length-1;i++){target=target[parts[i]];}
+      target[parts[parts.length-1]]=value;
     }
-
-    function updateProgress() {
-      const d = collectData();
-      const checks = [
-        Boolean(d.jobTitle),
-        Boolean(d.dailyDuties),
-        Boolean(d.drivingLicence),
-        Boolean(d.fltLicence),
-        Boolean(d.certificates),
-        Boolean(d.educationQual || d.educationYear),
-        Boolean(d.rightToWork),
-        Boolean(d.noticePeriod),
-        Boolean(d.shiftDay || d.shiftNight || d.shiftWeekend || d.maxTravel),
-        Boolean(d.mobileNumber || d.emailAddress),
-        Boolean(d.currentPayAmount)
-      ];
-      const filled = checks.filter(Boolean).length;
-      const pct = Math.round((filled / 11) * 100);
-      document.getElementById('progressLabel').textContent = filled + ' of 11 sections filled';
-      document.getElementById('progressPercent').textContent = pct + '%';
-      document.getElementById('progressBar').style.width = pct + '%';
+    function notify(message){document.getElementById('globalStatus').textContent=message;}
+    function saveLocal(){
+      try{
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(state.data));
+        document.getElementById('saveState').textContent='Saved on this device';
+        return true;
+      }catch(e){
+        document.getElementById('saveState').textContent='Could not save in this browser';
+        return false;
+      }
     }
-
-    function formatWhatsAppText() {
-      const d = collectData();
-      const shifts = [];
-      if (d.shiftDay) shifts.push('Day shifts');
-      if (d.shiftNight) shifts.push('Night shifts');
-      if (d.shiftWeekend) shifts.push('Weekends');
-
-      const drivingLine = d.drivingLicence
-        ? d.drivingLicence + (d.drivingPoints ? ' (' + d.drivingPoints + ')' : '')
-        : 'Not filled';
-      const fltLine = d.fltLicence
-        ? d.fltLicence + (d.fltType ? ' (' + d.fltType + ')' : '')
-        : 'Not filled';
-      const eduLine = [d.educationQual, d.educationYear].filter(Boolean).join(', ') || 'Not filled';
-      const rtwLine = d.rightToWork
-        ? d.rightToWork + (d.visaNote ? ' (' + d.visaNote + ')' : '')
-        : 'Not filled';
-      const shiftLine = (shifts.length ? shifts.join(', ') : 'Not selected') +
-        (d.maxTravel ? ' | Max travel: ' + d.maxTravel : '');
-      const contactLine = [
-        d.mobileNumber ? 'Mobile: ' + d.mobileNumber : '',
-        d.emailAddress ? 'Email: ' + d.emailAddress : ''
-      ].filter(Boolean).join(' | ') || 'Not filled';
-      const payLine = d.currentPayAmount ? d.currentPayAmount + ' ' + d.currentPayPeriod : 'Not filled';
-
-      return [
-        '*Candidate Profile – Maqbool Tufail*',
-        '',
-        '*1. Job Title:* ' + (d.jobTitle || 'Not filled'),
-        '*2. Main Duties:* ' + (d.dailyDuties || 'Not filled'),
-        '*3. UK Driving Licence:* ' + drivingLine,
-        '*4. Forklift (FLT) Licence:* ' + fltLine,
-        '*5. Additional Training:* ' + (d.certificates || 'Not filled'),
-        '*6. Education & Qualifications:* ' + eduLine,
-        '*7. Right to Work in the UK:* ' + rtwLine,
-        '*8. Availability:* ' + (d.noticePeriod || 'Not filled'),
-        '*9. Shift & Travel Availability:* ' + shiftLine,
-        '*10. Contact Details:* ' + contactLine,
-        '*11. Current Pay (for job matching only):* ' + payLine
-      ].join('\n');
-    }
-
-    function updatePreview() {
-      document.getElementById('previewBox').textContent = formatWhatsAppText();
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toastMsg');
-      el.textContent = msg;
-      el.classList.remove('opacity-0');
-      setTimeout(() => { el.classList.add('opacity-0'); }, 2500);
-    }
-
-    // Duty quick-add chips
-    document.querySelectorAll('.duty-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const text = btn.getAttribute('data-duty');
-        const box = document.getElementById('dailyDuties');
-        const cur = box.value.trim();
-        if (!cur) {
-          box.value = '- ' + text;
-        } else if (!cur.toLowerCase().includes(text.toLowerCase())) {
-          box.value = cur + '\n- ' + text;
+    function migrateLegacy(){
+      try{
+        const raw=localStorage.getItem(LEGACY_KEY);
+        if(!raw)return false;
+        const old=JSON.parse(raw);
+        if(!old || typeof old!=='object')return false;
+        if(old.mobileNumber)state.data.personal.phone=old.mobileNumber;
+        if(old.emailAddress)state.data.personal.email=old.emailAddress;
+        if(old.jobTitle || old.dailyDuties){
+          state.data.jobs.push({id:uid(),title:old.jobTitle||'',employer:'Shinco Racing Ltd',location:'',startDate:'',endDate:'',current:true,duties:old.dailyDuties||''});
         }
-        saveState();
+        if(old.educationQual || old.educationYear){
+          state.data.education.push({id:uid(),qualification:old.educationQual||'',institution:'',year:old.educationYear||'',details:''});
+        }
+        const a=state.data.additional;
+        a.drivingLicence=old.drivingLicence||'';
+        a.fltLicence=old.fltLicence||'';
+        a.otherTraining=old.certificates||'';
+        a.rightToWork=old.rightToWork||'';
+        a.availability=old.noticePeriod||'';
+        a.shiftTravel=[old.shiftDay?'Day shifts': '',old.shiftNight?'Night shifts':'',old.shiftWeekend?'Weekends':'',old.maxTravel||''].filter(Boolean).join(' · ');
+        a.pay=old.currentPayAmount ? old.currentPayAmount+' '+(old.currentPayPeriod||'') : '';
+        saveLocal();
+        return true;
+      }catch(e){return false;}
+    }
+    function loadLocal(){
+      try{
+        const raw=localStorage.getItem(STORAGE_KEY);
+        if(raw){
+          const parsed=JSON.parse(raw);
+          if(parsed && typeof parsed==='object'){
+            const base=freshData();
+            state.data=Object.assign(base,parsed);
+            state.data.personal=Object.assign(base.personal,parsed.personal||{});
+            state.data.additional=Object.assign(base.additional,parsed.additional||{});
+            state.data.skills=Array.isArray(parsed.skills)?parsed.skills:[];
+            state.data.jobs=Array.isArray(parsed.jobs)?parsed.jobs:[];
+            state.data.education=Array.isArray(parsed.education)?parsed.education:[];
+          }
+          document.getElementById('saveState').textContent='Saved details restored';
+        }else if(migrateLegacy()){
+          document.getElementById('saveState').textContent='Previous answers restored';
+        }else{
+          document.getElementById('saveState').textContent='Ready to save as you type';
+        }
+      }catch(e){document.getElementById('saveState').textContent='Local save unavailable';}
+    }
+    function field(label,path,value,placeholder,opts){
+      opts=opts||{};
+      const type=opts.type||'text',required=opts.required?' <span class="required" aria-label="required">*</span>':' <span class="optional">Optional</span>';
+      const hint=opts.hint?'<p class="hint">'+escapeHtml(opts.hint)+'</p>':'';
+      const error=state.errors[path]?'<span class="error" id="err-'+escapeHtml(path.replace(/\./g,'-'))+'">'+escapeHtml(state.errors[path])+'</span>':'<span class="error" id="err-'+escapeHtml(path.replace(/\./g,'-'))+'"></span>';
+      const invalid=state.errors[path]?' invalid':'';
+      if(opts.textarea){
+        return '<div class="field'+invalid+(opts.full?' full':'')+'"><label for="f-'+escapeHtml(path)+'">'+label+required+'</label><textarea id="f-'+escapeHtml(path)+'" data-path="'+escapeHtml(path)+'" placeholder="'+escapeHtml(placeholder||'')+'" '+(opts.rows?'rows="'+opts.rows+'"':'')+' aria-describedby="err-'+escapeHtml(path.replace(/\./g,'-'))+'">'+escapeHtml(value||'')+'</textarea>'+hint+error+'</div>';
+      }
+      return '<div class="field'+invalid+(opts.full?' full':'')+'"><label for="f-'+escapeHtml(path)+'">'+label+required+'</label><input id="f-'+escapeHtml(path)+'" data-path="'+escapeHtml(path)+'" type="'+type+'" value="'+escapeHtml(value||'')+'" placeholder="'+escapeHtml(placeholder||'')+'" '+(opts.autocomplete?'autocomplete="'+opts.autocomplete+'"':'')+' aria-describedby="err-'+escapeHtml(path.replace(/\./g,'-'))+'">'+hint+error+'</div>';
+    }
+    function selectField(label,path,value,options,hint){
+      return '<div class="field"><label for="f-'+path+'">'+label+' <span class="optional">Optional</span></label><select id="f-'+path+'" data-path="'+path+'"><option value="">Prefer not to say / Not applicable</option>'+options.map(function(o){return '<option value="'+escapeHtml(o)+'" '+(value===o?'selected':'')+'>'+escapeHtml(o)+'</option>';}).join('')+'</select>'+(hint?'<p class="hint">'+escapeHtml(hint)+'</p>':'')+'</div>';
+    }
+    function entryField(label,path,value,placeholder,textarea){
+      return '<div class="field"><label for="f-'+path+'">'+label+'</label>'+(textarea?'<textarea id="f-'+path+'" data-path="'+path+'" placeholder="'+escapeHtml(placeholder||'')+'">'+escapeHtml(value||'')+'</textarea>':'<input id="f-'+path+'" data-path="'+path+'" value="'+escapeHtml(value||'')+'" placeholder="'+escapeHtml(placeholder||'')+'">')+'</div>';
+    }
+    function entryTools(kind,index,length){
+      return '<div class="entry-tools"><button type="button" class="btn btn-small" data-action="up" data-kind="'+kind+'" data-index="'+index+'" '+(index===0?'disabled':'')+' aria-label="Move '+kind+' up">↑</button><button type="button" class="btn btn-small" data-action="down" data-kind="'+kind+'" data-index="'+index+'" '+(index===length-1?'disabled':'')+' aria-label="Move '+kind+' down">↓</button><button type="button" class="btn btn-small btn-danger" data-action="remove" data-kind="'+kind+'" data-index="'+index+'">Remove</button></div>';
+    }
+    function renderJobs(){
+      if(!state.data.jobs.length)return '<div class="inline-note">No employment history added yet. Add your most recent job first. You can include informal work, part-time roles or voluntary experience where relevant.</div>';
+      return '<div class="entry-list">'+state.data.jobs.map(function(j,i){
+        const p='jobs.'+i+'.';
+        return '<section class="entry"><div class="entry-head"><span class="entry-title">Job '+(i+1)+'</span>'+entryTools('jobs',i,state.data.jobs.length)+'</div><div class="entry-grid">'+entryField('Job title',p+'title',j.title,'e.g. Warehouse Operative')+entryField('Employer / organisation',p+'employer',j.employer,'Employer name')+entryField('Town / location',p+'location',j.location,'Town or city')+entryField('Start date',p+'startDate',j.startDate,'e.g. March 2021')+entryField('End date',p+'endDate',j.endDate,'e.g. October 2024')+'<div class="field"><label><input type="checkbox" data-path="'+p+'current" '+(j.current?'checked':'')+' style="width:17px;min-height:17px;vertical-align:middle;accent-color:#40c9cf"> I currently work here</label></div>'+entryField('Main duties and responsibilities',p+'duties',j.duties,'Describe what you personally did. Use short, factual points.',true)+'</div></section>';
+      }).join('')+'</div>';
+    }
+    function renderEducation(){
+      if(!state.data.education.length)return '<div class="inline-note">Add school, college, training or professional qualifications if relevant. You do not need to have formal qualifications to complete this form.</div>';
+      return '<div class="entry-list">'+state.data.education.map(function(e,i){
+        const p='education.'+i+'.';
+        return '<section class="entry"><div class="entry-head"><span class="entry-title">Qualification '+(i+1)+'</span>'+entryTools('education',i,state.data.education.length)+'</div><div class="entry-grid">'+entryField('Qualification / course',p+'qualification',e.qualification,'e.g. GCSE English, Manual Handling')+entryField('School / college / provider',p+'institution',e.institution,'Name of institution')+entryField('Year completed',p+'year',e.year,'e.g. 2019')+entryField('Result or relevant details',p+'details',e.details,'Optional details')+'</div></section>';
+      }).join('')+'</div>';
+    }
+    function renderSkills(){
+      if(!state.data.skills.length)return '<p class="hint">Add practical skills that you genuinely have, such as stock handling, picking and packing, customer service or team working.</p>';
+      return '<div class="entry-list">'+state.data.skills.map(function(s,i){
+        return '<div class="entry"><div class="entry-head"><span class="entry-title">Skill '+(i+1)+'</span>'+entryTools('skills',i,state.data.skills.length)+'</div>'+entryField('Skill', 'skills.'+i,s,'e.g. Stock control')+'</div>';
+      }).join('')+'</div>';
+    }
+    function stepHeader(kicker,title,desc){return '<div class="step-heading"><div class="step-kicker">'+kicker+'</div><h2>'+title+'</h2><p>'+desc+'</p></div>';}
+    function renderStep(){
+      const d=state.data, p=d.personal, a=d.additional, panel=document.getElementById('stepPanel');
+      let body='';
+      if(state.step===0){
+        body=stepHeader('Step 1 of 6','Personal and contact details','Tell us how to identify you and how you can be contacted. A phone number or email address is required; the other is optional.')+
+          '<div class="field-grid">'+field('Full name','personal.fullName',p.fullName,'Your name as you use it professionally',{required:true,full:true,autocomplete:'name'})+field('Town or city','personal.city',p.city,'e.g. Crawley, West Sussex',{autocomplete:'address-level2'})+field('Phone number','personal.phone',p.phone,'Include country code if outside the UK',{type:'tel',autocomplete:'tel',hint:'International formats are accepted, for example +44 7... or +92 3...'})+field('Email address','personal.email',p.email,'name@example.com',{type:'email',autocomplete:'email'})+'</div><div class="inline-note">Do not include your date of birth, marital status, National Insurance number or passport details. They are not needed for a standard UK CV.</div>';
+      }else if(state.step===1){
+        body=stepHeader('Step 2 of 6','Professional profile and skills','Describe your experience in your own words. We will not invent strengths, qualifications or achievements.')+
+          field('Professional profile','profile',d.profile,'In 3–5 sentences, describe your experience, the work you do well and the type of role you want.',{textarea:true,full:true,rows:5,hint:'Example prompt: “I have experience in [type of work]. My regular responsibilities include [tasks]. I am looking for [type of role].” Replace every bracket with accurate information.'})+
+          '<div class="field"><span class="group-label">Key skills <span class="optional">Optional · Add one at a time</span></span>'+renderSkills()+'<div class="add-row"><button type="button" class="btn btn-small" data-action="add" data-kind="skills">+ Add a skill</button></div></div>';
+      }else if(state.step===2){
+        body=stepHeader('Step 3 of 6','Employment history','Add your current or most recent job first. Include accurate dates and duties. You can add, edit, remove and reorder jobs.')+
+          renderJobs()+'<div class="add-row"><button type="button" class="btn btn-small" data-action="add" data-kind="jobs">+ Add employment</button></div>'+
+          '<div class="inline-note">For stronger descriptions, explain the task, the method and the result where you know it. Only include numbers or achievements you can support. Approximate dates are acceptable if clearly labelled.</div>';
+      }else if(state.step===3){
+        body=stepHeader('Step 4 of 6','Education and qualifications','Include relevant school, college, vocational training and certificates. Leave this section empty if you prefer.')+
+          renderEducation()+'<div class="add-row"><button type="button" class="btn btn-small" data-action="add" data-kind="education">+ Add qualification</button></div>';
+      }else if(state.step===4){
+        body=stepHeader('Step 5 of 6','Additional information','These details can help with role matching. Only relevant information will appear in the CV preview.')+
+          '<div class="field-grid">'+selectField('Driving licence','additional.drivingLicence',a.drivingLicence,['Full UK driving licence','Provisional UK licence','Non-UK driving licence','No driving licence'])+selectField('Forklift truck (FLT) training','additional.fltLicence',a.fltLicence,['Valid FLT certificate','Expired FLT certificate','No FLT certificate'])+
+          field('Other training or certificates','additional.otherTraining',a.otherTraining,'e.g. First Aid, Manual Handling, CSCS',{full:true})+
+          selectField('Right to work in the UK','additional.rightToWork',a.rightToWork,['British citizen','Settled status / Indefinite Leave to Remain','Pre-settled status','Work visa','Other permission','Prefer to discuss privately'])+
+          selectField('Notice period / availability','additional.availability',a.availability,['Available immediately','1 week','2 weeks','1 month','More than 1 month','To be discussed'])+
+          field('Shift and travel availability','additional.shiftTravel',a.shiftTravel,'e.g. Day shifts; weekends; up to 30 minutes travel')+
+          field('Current pay (optional, not included in CV)','additional.pay',a.pay,'e.g. £12.50 per hour',{hint:'Only share this if you want it considered for job matching.'})+'</div>'+
+          '<div class="inline-note">Right-to-work and pay details are submitted for private job-matching context. They are not automatically printed in the CV. Never upload identity documents through this form.</div>';
+      }else{
+        body=stepHeader('Step 6 of 6','Review your CV and consent','Check every section carefully. Use Edit to return to a step. Nothing is sent until you tick the consent box and confirm submission.')+
+          '<div class="review-list">'+reviewRow('Personal details',0,Boolean(p.fullName && (p.phone||p.email)))+reviewRow('Profile and skills',1,Boolean(d.profile||d.skills.length))+reviewRow('Employment history',2,d.jobs.length>0)+reviewRow('Education and qualifications',3,d.education.length>0)+reviewRow('Additional information',4,Boolean(a.drivingLicence||a.fltLicence||a.otherTraining||a.rightToWork||a.availability||a.shiftTravel||a.pay))+'</div>'+
+          '<div class="privacy-box"><strong>What will be sent:</strong> the information you entered in this form, including contact details, employment history, skills, qualifications and any optional job-matching details. A CV text version is included so the recipient can review it easily.<br><strong>Who receives it:</strong> the CV form owner, through the configured Formspree account and its submission dashboard. Email notifications go to the address verified in that account.<br><strong>Why:</strong> to prepare and review your CV and, where relevant, match you with suitable roles. Your information is not published on this website or shown to other applicants.<br><strong>Local saving:</strong> before submission, answers are saved only in this browser on this device. That local copy is not backed up or sent automatically. After submission, Formspree processes and stores the submission according to its own service terms and retention settings.</div>'+
+          '<label class="checkline"><input id="consentCheck" type="checkbox" '+(state.consent?'checked':'')+'><span>I have reviewed the information and consent to sending the details above to the CV form owner for CV preparation and relevant job matching. I understand I can request a correction or deletion by contacting the person who shared this form with me.</span></label>'+
+          '<div class="notice '+(state.sent?'show success-notice':'')+'" id="submitSuccess" role="status">Your submission has been received by the submission service. The form owner can now review it. Keep a copy of your CV if you need one.</div>'+
+          '<div class="notice '+(state.submitError?'show error-notice':'')+'" id="submitError" role="alert">'+escapeHtml(state.submitError||'')+'</div>'+
+          '<div class="notice '+(!CONFIG.formspreeEndpoint?'show info-notice':'')+'" id="notConfigured">Online submission has not been connected yet. You can review and export your CV, but Submit will remain unavailable until the form owner adds their Formspree endpoint.</div>'+
+          '<div class="field" style="margin-top:14px"><button class="btn btn-primary" id="submitBtn" type="button" '+(!CONFIG.formspreeEndpoint||state.submitting||state.sent?'disabled':'')+'>'+(state.submitting?'Submitting…':state.sent?'Submitted':'Review consent and submit')+'</button><span class="hint">You will be asked to confirm once more before any information is transmitted.</span></div>';
+      }
+      panel.innerHTML=body+'<div class="nav-row">'+
+        '<button class="btn btn-quiet" id="backBtn" type="button" '+(state.step===0?'disabled':'')+'>← Back</button>'+
+        '<div class="nav-right">'+(state.step<5?'<button class="btn btn-primary" id="continueBtn" type="button">Continue →</button>':'<button class="btn" id="backToFormBtn" type="button">Back to form</button>')+'</div></div>';
+      document.getElementById('backBtn').addEventListener('click',function(){goStep(Math.max(0,state.step-1));});
+      const next=document.getElementById('continueBtn'); if(next)next.addEventListener('click',function(){if(validateStep(state.step))goStep(state.step+1);});
+      const backForm=document.getElementById('backToFormBtn');if(backForm)backForm.addEventListener('click',function(){goStep(0);});
+      const consent=document.getElementById('consentCheck');if(consent)consent.addEventListener('change',function(){state.consent=consent.checked;});
+      const submit=document.getElementById('submitBtn');if(submit)submit.addEventListener('click',submitForm);
+      panel.querySelectorAll('[data-action]').forEach(function(btn){btn.addEventListener('click',handleEntryAction);});
+      panel.querySelectorAll('[data-path]').forEach(function(el){
+        const eventName=el.type==='checkbox'?'change':'input';
+        el.addEventListener(eventName,function(){
+          let value=el.type==='checkbox'?el.checked:el.value;
+          setPath(state.data,el.getAttribute('data-path'),value);
+          if(el.getAttribute('data-path')==='personal.email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){state.errors['personal.email']='Enter a valid email address or leave it blank.';}
+          else if(el.getAttribute('data-path')==='personal.email'){delete state.errors['personal.email'];}
+          saveLocal();updatePreview();updateProgress();
+          const err=document.getElementById('err-'+el.getAttribute('data-path').replace(/\./g,'-'));
+          if(err && state.errors[el.getAttribute('data-path')])err.textContent=state.errors[el.getAttribute('data-path')];
+          else if(err)err.textContent='';
+          el.closest('.field')?.classList.toggle('invalid',Boolean(state.errors[el.getAttribute('data-path')]));
+        });
       });
-    });
-
-    // Listen to all form inputs
-    document.getElementById('cvForm').addEventListener('input', saveState);
-    document.getElementById('cvForm').addEventListener('change', saveState);
-
-    // Copy to clipboard
-    document.getElementById('copyWhatsappBtn').addEventListener('click', () => {
-      const txt = formatWhatsAppText();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => {
-          showToast('Copied! Ready to paste in WhatsApp.');
-        }).catch(() => fallbackCopy(txt));
-      } else {
-        fallbackCopy(txt);
+    }
+    function reviewRow(label,step,complete){
+      return '<div class="review-item"><div><span>'+label+'</span><div class="status '+(complete?'good':'')+'">'+(complete?'Information added':'Not added / optional')+'</div></div><button type="button" class="btn btn-small" data-edit-step="'+step+'">Edit</button></div>';
+    }
+    function handleEntryAction(event){
+      const b=event.currentTarget,kind=b.dataset.kind,action=b.dataset.action,index=Number(b.dataset.index);
+      const list=state.data[kind];
+      if(action==='add'){
+        if(kind==='jobs')list.push({id:uid(),title:'',employer:'',location:'',startDate:'',endDate:'',current:false,duties:''});
+        if(kind==='education')list.push({id:uid(),qualification:'',institution:'',year:'',details:''});
+        if(kind==='skills')list.push('');
+      }else if(action==='remove'){
+        if(!confirm('Remove this '+(kind==='jobs'?'job':kind==='education'?'qualification':'skill')+'?'))return;
+        list.splice(index,1);
+      }else if(action==='up' && index>0){
+        const item=list.splice(index,1)[0];list.splice(index-1,0,item);
+      }else if(action==='down' && index<list.length-1){
+        const item=list.splice(index,1)[0];list.splice(index+1,0,item);
       }
-    });
-
-    function fallbackCopy(txt) {
-      const ta = document.createElement('textarea');
-      ta.value = txt;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Copied! Ready to paste in WhatsApp.');
-      } catch (e) {
-        showToast('Could not auto-copy—open preview to copy.');
+      saveLocal();renderStep();updatePreview();updateProgress();
+    }
+    function validateStep(step){
+      state.errors={};
+      if(step===0){
+        const p=state.data.personal;
+        if(!p.fullName.trim())state.errors['personal.fullName']='Enter your full name.';
+        if(!p.phone.trim()&&!p.email.trim())state.errors['personal.phone']='Add a phone number or an email address.';
+        if(p.email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim()))state.errors['personal.email']='Enter a valid email address or leave it blank.';
       }
-      document.body.removeChild(ta);
+      if(step===5&&!state.consent)state.errors.consent='Please tick the consent box before submitting.';
+      if(Object.keys(state.errors).length){
+        renderStep();
+        const first=Object.keys(state.errors)[0],el=document.querySelector('[data-path="'+first+'"]');
+        if(el)el.focus();
+        else notify('Please review the highlighted information.');
+        return false;
+      }
+      return true;
+    }
+    function goStep(n){
+      state.step=Math.max(0,Math.min(5,n));renderStep();updateProgress();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      if(window.innerWidth<=650){setMobileView('form');}
+    }
+    function setMobileView(view){
+      state.mobileView=view;
+      const left=document.getElementById('leftCol'),right=document.getElementById('rightCol');
+      left.classList.toggle('mobile-hidden',view==='preview');right.classList.toggle('mobile-hidden',view==='form');
+      document.getElementById('showFormBtn').setAttribute('aria-pressed',String(view==='form'));
+      document.getElementById('showPreviewBtn').setAttribute('aria-pressed',String(view==='preview'));
+    }
+    function updateProgress(){
+      const pct=Math.round((state.step/5)*100);
+      document.getElementById('progressLabel').textContent='Step '+(state.step+1)+' of 6 · '+STEP_NAMES[state.step];
+      document.getElementById('progressPct').textContent=pct+'% through the form';
+      document.getElementById('progressFill').style.width=pct+'%';
+      document.getElementById('progressTrack').setAttribute('aria-valuenow',String(pct));
+      document.getElementById('stepDots').innerHTML=STEP_NAMES.map(function(n,i){return '<button type="button" class="step-dot '+(i<state.step?'done':'')+'" data-step="'+i+'" '+(i===state.step?'aria-current="step"':'')+'>'+ (i+1)+'. '+n+'</button>';}).join('');
+      document.querySelectorAll('[data-step]').forEach(function(btn){btn.addEventListener('click',function(){const target=Number(btn.dataset.step);if(target<=state.step)goStep(target);else{let valid=true;for(let s=state.step;s<target;s++){if(!validateStep(s)){valid=false;break;}}if(valid)goStep(target);}});});
+    }
+    function cvText(){
+      const d=state.data,p=d.personal,lines=[];
+      if(p.fullName.trim())lines.push(p.fullName.trim().toUpperCase());
+      const contact=[p.city,p.phone,p.email].filter(Boolean).join(' | ');if(contact)lines.push(contact);
+      function section(title,content){if(content&&content.length){lines.push('',title.toUpperCase(),''.padEnd(title.length,'-'));content.forEach(function(x){if(x)lines.push(x);});}}
+      if(d.profile.trim())section('Professional Profile',[d.profile.trim()]);
+      if(d.skills.some(function(s){return String(s).trim();}))section('Key Skills',[d.skills.map(function(s){return String(s).trim();}).filter(Boolean).join(' · ')]);
+      const jobs=d.jobs.filter(function(j){return [j.title,j.employer,j.duties].some(function(v){return String(v||'').trim();});});
+      if(jobs.length){
+        const jobLines=[];
+        jobs.forEach(function(j){
+          const heading=[j.title,j.employer].filter(Boolean).join(' | ');
+          const dates=[j.startDate,j.current?'Present':j.endDate].filter(Boolean).join(' – ');
+          jobLines.push(heading+(j.location?' | '+j.location:''),dates);
+          if(j.duties.trim())jobLines.push(j.duties.trim());
+          jobLines.push('');
+        });
+        section('Employment History',jobLines);
+      }
+      const education=d.education.filter(function(e){return [e.qualification,e.institution,e.year,e.details].some(function(v){return String(v||'').trim();});});
+      if(education.length){
+        const eduLines=[];education.forEach(function(e){eduLines.push([e.qualification,e.institution,e.year].filter(Boolean).join(' | '));if(e.details)eduLines.push(e.details);});
+        section('Education & Qualifications',eduLines);
+      }
+      const a=d.additional,extra=[];
+      if(a.drivingLicence&&a.drivingLicence!=='No driving licence')extra.push('Driving: '+a.drivingLicence);
+      if(a.fltLicence&&a.fltLicence!=='No FLT certificate')extra.push('Forklift training: '+a.fltLicence);
+      if(a.otherTraining)extra.push('Additional training: '+a.otherTraining);
+      if(extra.length)section('Additional Information',extra);
+      return lines.join('\n').trim();
+    }
+    function cvHtml(){
+      const d=state.data,p=d.personal,sections=[];
+      const contact=[p.city,p.phone,p.email].filter(Boolean).map(escapeHtml).join(' · ');
+      let out='<h1>'+escapeHtml(p.fullName||'')+'</h1>'+(contact?'<div class="cv-contact">'+contact+'</div>':'');
+      function section(title,html){if(html)sections.push('<section class="cv-section"><h2>'+title+'</h2>'+html+'</section>');}
+      if(d.profile.trim())section('Professional Profile','<p>'+escapeHtml(d.profile.trim())+'</p>');
+      const skills=d.skills.map(function(s){return String(s).trim();}).filter(Boolean);
+      if(skills.length)section('Key Skills','<p>'+skills.map(escapeHtml).join(' · ')+'</p>');
+      const jobs=d.jobs.filter(function(j){return [j.title,j.employer,j.duties].some(function(v){return String(v||'').trim();});});
+      if(jobs.length)section('Employment History',jobs.map(function(j){
+        const dates=[j.startDate,j.current?'Present':j.endDate].filter(Boolean).map(escapeHtml).join(' – ');
+        const heading=[j.title,j.employer].filter(Boolean).map(escapeHtml).join(' | ');
+        const bullets=j.duties.split(/\n+/).map(function(x){return x.replace(/^[•\-*]\s*/,'').trim();}).filter(Boolean);
+        return '<div class="cv-job">'+(heading?'<div class="cv-job-head"><span>'+heading+'</span></div>':'')+((j.location||dates)?'<div class="cv-job-meta">'+[j.location,dates].filter(Boolean).map(escapeHtml).join(' · ')+'</div>':'')+(bullets.length?'<ul>'+bullets.map(function(x){return '<li>'+escapeHtml(x)+'</li>';}).join('')+'</ul>':'')+'</div>';
+      }).join(''));
+      const education=d.education.filter(function(e){return [e.qualification,e.institution,e.year,e.details].some(function(v){return String(v||'').trim();});});
+      if(education.length)section('Education & Qualifications',education.map(function(e){return '<p><strong>'+escapeHtml(e.qualification)+'</strong>'+(e.institution?' · '+escapeHtml(e.institution):'')+(e.year?' · '+escapeHtml(e.year):'')+(e.details?'<br>'+escapeHtml(e.details):'')+'</p>';}).join(''));
+      const a=d.additional,extra=[];
+      if(a.drivingLicence&&a.drivingLicence!=='No driving licence')extra.push('Driving licence: '+a.drivingLicence);
+      if(a.fltLicence&&a.fltLicence!=='No FLT certificate')extra.push('Forklift training: '+a.fltLicence);
+      if(a.otherTraining)extra.push('Additional training: '+a.otherTraining);
+      if(extra.length)section('Additional Information',extra.map(function(x){return '<p>'+escapeHtml(x)+'</p>';}).join(''));
+      out+=sections.join('');
+      return out||'<p class="cv-empty">Your CV preview will appear here as you add information.</p>';
+    }
+    function updatePreview(){
+      document.getElementById('cvPreview').innerHTML=cvHtml();
+      const text=cvText();
+      document.getElementById('textBtn').disabled=!text;
+      document.getElementById('copyBtn').disabled=!text;
+    }
+    function downloadText(){
+      const text=cvText();if(!text){notify('Add some CV details before downloading.');return;}
+      const blob=new Blob([text+'\n'],{type:'text/plain;charset=utf-8'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='UK_CV_'+(state.data.personal.fullName||'Candidate').replace(/[^a-z0-9]+/gi,'_')+'.txt';
+      document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);notify('CV text downloaded.');
+    }
+    async function copyText(){
+      const text=cvText();if(!text)return;
+      try{await navigator.clipboard.writeText(text);notify('CV text copied.');}
+      catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();notify(ok?'CV text copied.':'Copy was blocked by this browser. Use Download text instead.');}
+    }
+    async function submitForm(){
+      if(state.submitting||state.sent)return;
+      if(!CONFIG.formspreeEndpoint || !/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(CONFIG.formspreeEndpoint)){
+        state.submitError='Online submission is not configured. The form owner must add a valid Formspree form endpoint first.';renderStep();return;
+      }
+      if(!state.consent){state.submitError='Please tick the consent box before submitting.';renderStep();return;}
+      if(!validateStep(0)){goStep(0);return;}
+      const confirmed=confirm('Confirm submission? Your CV information and optional job-matching details will now be sent securely over HTTPS to the configured Formspree account for the CV form owner to review. No information has been sent yet.');
+      if(!confirmed)return;
+      state.submitting=true;state.submitError='';renderStep();
+      const submitButton=document.getElementById('submitBtn');if(submitButton)submitButton.disabled=true;
+      try{
+        const fd=new FormData();
+        fd.append('_subject','New UK CV submission: '+(state.data.personal.fullName||'Candidate'));
+        fd.append('Candidate name',state.data.personal.fullName||'');
+        fd.append('Reply email',state.data.personal.email||'');
+        fd.append('Phone number',state.data.personal.phone||'');
+        fd.append('CV text',cvText());
+        fd.append('Full form data (JSON)',JSON.stringify(state.data,null,2));
+        fd.append('Consent','Yes - '+new Date().toISOString());
+        fd.append('website','');
+        const response=await fetch(CONFIG.formspreeEndpoint,{method:'POST',headers:{'Accept':'application/json'},body:fd});
+        let result={};try{result=await response.json();}catch(e){}
+        if(!response.ok){
+          let message='The submission service did not accept the details (HTTP '+response.status+'). Your answers are still saved on this device.';
+          if(result.errors&&result.errors.length)message=result.errors.map(function(x){return x.message;}).join(' ');
+          throw new Error(message);
+        }
+        state.sent=true;state.submitting=false;state.submitError='';saveLocal();renderStep();notify('The submission service confirmed receipt.');
+      }catch(error){
+        state.submitting=false;state.submitError=(error&&error.message)?error.message:'A network error prevented confirmation. Your answers remain saved. Check your connection and retry.';
+        renderStep();notify('Submission was not confirmed. Your saved answers have been kept.');
+      }
     }
 
-    // Download .txt
-    document.getElementById('downloadTxtBtn').addEventListener('click', () => {
-      const txt = formatWhatsAppText();
-      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Maqbool_Tufail_CV_Details.txt';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Downloaded text summary.');
+    document.getElementById('showFormBtn').addEventListener('click',function(){setMobileView('form');});
+    document.getElementById('showPreviewBtn').addEventListener('click',function(){setMobileView('preview');});
+    document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+    document.getElementById('textBtn').addEventListener('click',downloadText);
+    document.getElementById('copyBtn').addEventListener('click',copyText);
+    document.getElementById('clearBtn').addEventListener('click',function(){
+      if(!confirm('Clear all saved CV information from this browser? This cannot be undone. Download a copy first if you need one.'))return;
+      try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(LEGACY_KEY);}catch(e){}
+      state.data=freshData();state.step=0;state.consent=false;state.sent=false;state.submitError='';state.errors={};
+      saveLocal();renderStep();updatePreview();updateProgress();notify('Saved information cleared from this browser.');
+    });
+    document.getElementById('stepPanel').addEventListener('click',function(event){
+      const edit=event.target.closest('[data-edit-step]');
+      if(edit)goStep(Number(edit.dataset.editStep));
+    });
+    window.addEventListener('beforeunload',function(event){
+      // A localStorage write is attempted on every edit; warn only if browser storage failed.
+      if(document.getElementById('saveState').textContent==='Could not save in this browser' && !state.sent){event.preventDefault();event.returnValue='';}
     });
 
-    // Toggle preview
-    document.getElementById('togglePreviewBtn').addEventListener('click', () => {
-      const box = document.getElementById('previewBox');
-      const btn = document.getElementById('togglePreviewBtn');
-      const isHidden = box.classList.contains('hidden');
-      box.classList.toggle('hidden');
-      btn.textContent = isHidden ? 'Hide formatted WhatsApp preview' : 'Show formatted WhatsApp preview';
-      updatePreview();
-    });
-
-    // Clear form confirmation
-    document.getElementById('clearBtn').addEventListener('click', () => {
-      document.getElementById('clearConfirmBar').classList.remove('hidden');
-    });
-    document.getElementById('confirmClearNo').addEventListener('click', () => {
-      document.getElementById('clearConfirmBar').classList.add('hidden');
-    });
-    document.getElementById('confirmClearYes').addEventListener('click', () => {
-      document.getElementById('cvForm').reset();
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      document.getElementById('clearConfirmBar').classList.add('hidden');
-      updateProgress();
-      updatePreview();
-      showToast('Form cleared.');
-    });
-
-    // Init
-    loadState();
-    updateProgress();
+    loadLocal();
+    renderStep();
     updatePreview();
+    updateProgress();
+    if(window.innerWidth<=650)setMobileView('form');
   </script>
 </body>
 </html>
