@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Details Form – Maqbool Tufail</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-16">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-2xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900">CV Details Form – Maqbool Tufail</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Fill each box below, then tap Copy for WhatsApp.</p>
+        </div>
+        <button id="clearBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-rose-600 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-rose-200 transition-colors shrink-0">
+          Clear Form
+        </button>
+      </div>
+      <!-- Progress bar -->
+      <div class="mt-3">
+        <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+          <span id="progressLabel">0 of 11 sections filled</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- In-page confirm bar for Clear Form -->
+  <div id="clearConfirmBar" class="hidden max-w-2xl mx-auto px-4 mt-4">
+    <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+      <span class="text-sm text-rose-800 font-medium">Clear all answers in this form?</span>
+      <div class="flex gap-2">
+        <button id="confirmClearYes" type="button" class="px-3 py-1.5 text-xs font-semibold bg-rose-600 text-white rounded-lg hover:bg-rose-700">Yes, Clear</button>
+        <button id="confirmClearNo" type="button" class="px-3 py-1.5 text-xs font-semibold bg-white text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Form -->
+  <main class="max-w-2xl mx-auto px-4 mt-5 space-y-4">
+    <form id="cvForm" class="space-y-4" novalidate>
+
+      <!-- 1. Job Title -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <label for="jobTitle" class="block text-sm font-semibold text-slate-900">
+          1. Exact Job Title at Shinco Racing Ltd
+        </label>
+        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">What is your official job title?</p>
+        <input id="jobTitle" type="text" placeholder="e.g. Stable Hand / Yard Operative / General Worker"
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+      </section>
+
+      <!-- 2. Daily Work / Duties -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <label for="dailyDuties" class="block text-sm font-semibold text-slate-900">
+          2. Daily Work / Duties
+        </label>
+        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Type what you actually do day-to-day, or tap quick examples below to add them:</p>
+        <div class="flex flex-wrap gap-1.5 mb-2.5" id="dutyChips">
+          <button type="button" data-duty="Yard upkeep and cleaning" class="duty-chip text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200 transition-colors">+ Yard upkeep</button>
+          <button type="button" data-duty="Loading and unloading deliveries" class="duty-chip text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200 transition-colors">+ Loading/unloading</button>
+          <button type="button" data-duty="Managing feed, supplies, and stock" class="duty-chip text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200 transition-colors">+ Stock &amp; supplies</button>
+          <button type="button" data-duty="General repairs and site maintenance" class="duty-chip text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200 transition-colors">+ Repairs &amp; upkeep</button>
+          <button type="button" data-duty="Following health and safety rules" class="duty-chip text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200 transition-colors">+ Health &amp; safety</button>
+        </div>
+        <textarea id="dailyDuties" rows="3" placeholder="Write your daily duties here..."
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"></textarea>
+      </section>
+
+      <!-- 3. UK Driving Licence -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <span class="block text-sm font-semibold text-slate-900">3. UK Driving Licence</span>
+        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Select your current licence status:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="drivingLicence" value="Full UK Licence" class="accent-emerald-600 w-4 h-4" />
+            <span class="text-sm font-medium">Full UK Licence</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="drivingLicence" value="Provisional" class="accent-emerald-600 w-4 h-4" />
+            <span class="text-sm font-medium">Provisional</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="drivingLicence" value="None" class="accent-emerald-600 w-4 h-4" />
+            <span class="text-sm font-medium">None</span>
+          </label>
+        </div>
+        <div class="mt-3">
+          <label for="drivingPoints" class="block text-xs font-medium text-slate-600 mb-1">Categories / Penalty Points (if Full Licence)</label>
+          <input id="drivingPoints" type="text" placeholder="e.g. Category B (car), 0 points"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+        </div>
+      </section>
+
+      <!-- 4. Forklift (FLT) Licence -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <span class="block text-sm font-semibold text-slate-900">4. Forklift (FLT) Licence</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2.5">
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="fltLicence" value="Yes" class="accent-emerald-600 w-4 h-4" />
+            <span class="text-sm font-medium">Yes (Valid)</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="fltLicence" value="Expired" class="accent-emerald-600 w-4 h-4" />
+            <span class="text-sm font-medium">Expired</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="fltLicence" value="No" class="accent-emerald-600 w-4 h-4" />
+            <span class="text-sm font-medium">No</span>
+          </label>
+        </div>
+        <div class="mt-3">
+          <label for="fltType" class="block text-xs font-medium text-slate-600 mb-1">Forklift Type &amp; Expiry (if Yes or Expired)</label>
+          <input id="fltType" type="text" placeholder="e.g. Counterbalance / Reach, expires 2027"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+        </div>
+      </section>
+
+      <!-- 5. Other Certificates -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <label for="certificates" class="block text-sm font-semibold text-slate-900">
+          5. Any Other Certificates / Training
+        </label>
+        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">e.g. Health &amp; Safety, Manual Handling, First Aid, CSCS (or type "None")</p>
+        <input id="certificates" type="text" placeholder="e.g. Manual Handling (2023), or None"
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+      </section>
+
+      <!-- 6. Highest Education -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <span class="block text-sm font-semibold text-slate-900">6. Highest Education</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-2.5">
+          <div class="sm:col-span-2">
+            <label for="educationQual" class="block text-xs font-medium text-slate-600 mb-1">Qualification &amp; School / College</label>
+            <input id="educationQual" type="text" placeholder="e.g. Matric / FA / GCSEs, School Name"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="educationYear" class="block text-xs font-medium text-slate-600 mb-1">Year Completed</label>
+            <input id="educationYear" type="text" placeholder="e.g. 2005"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. UK Right to Work -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <span class="block text-sm font-semibold text-slate-900">7. UK Right to Work / Visa Status</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5">
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="rightToWork" value="British Citizen" class="accent-emerald-600 w-4 h-4" />
+            <span class="text-sm font-medium">British Citizen</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="rightToWork" value="Settled Status / ILR" class="accent-emerald-600 w-4 h-4" />
+            <span class="text-sm font-medium">Settled Status / ILR</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="rightToWork" value="Pre-Settled Status" class="accent-emerald-600 w-4 h-4" />
+            <span class="text-sm font-medium">Pre-Settled Status</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input type="radio" name="rightToWork" value="Other Visa" class="accent-emerald-600 w-4 h-4" />
+            <span class="text-sm font-medium">Other Visa</span>
+          </label>
+        </div>
+        <div class="mt-3">
+          <label for="visaNote" class="block text-xs font-medium text-slate-600 mb-1">Visa Details / Sponsorship Needed? (optional)</label>
+          <input id="visaNote" type="text" placeholder="e.g. No sponsorship needed"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+        </div>
+      </section>
+
+      <!-- 8. Notice Period -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <label for="noticePeriod" class="block text-sm font-semibold text-slate-900">
+          8. Notice Period at Current Job
+        </label>
+        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">How soon can you start a new job?</p>
+        <select id="noticePeriod"
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+          <option value="">Select notice period...</option>
+          <option value="Immediate / Available now">Immediate / Available now</option>
+          <option value="1 week">1 week</option>
+          <option value="2 weeks">2 weeks</option>
+          <option value="1 month">1 month</option>
+          <option value="Other">Other</option>
+        </select>
+      </section>
+
+      <!-- 9. Shifts & Travel -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <span class="block text-sm font-semibold text-slate-900">9. Shift &amp; Travel Preferences</span>
+        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Tick all shifts you are okay working:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input id="shiftDay" type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" />
+            <span class="text-sm font-medium">Day shifts OK</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input id="shiftNight" type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" />
+            <span class="text-sm font-medium">Night shifts OK</span>
+          </label>
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+            <input id="shiftWeekend" type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" />
+            <span class="text-sm font-medium">Weekends OK</span>
+          </label>
+        </div>
+        <div class="mt-3">
+          <label for="maxTravel" class="block text-xs font-medium text-slate-600 mb-1">Maximum Travel Time or Distance</label>
+          <input id="maxTravel" type="text" placeholder="e.g. Up to 30 mins by car / 15 miles"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+        </div>
+      </section>
+
+      <!-- 10. Contact Details -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <span class="block text-sm font-semibold text-slate-900">10. Contact Details for CV</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5">
+          <div>
+            <label for="mobileNumber" class="block text-xs font-medium text-slate-600 mb-1">UK Mobile Number</label>
+            <input id="mobileNumber" type="tel" placeholder="e.g. 07..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="emailAddress" class="block text-xs font-medium text-slate-600 mb-1">Email Address</label>
+            <input id="emailAddress" type="email" placeholder="e.g. name@example.com"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Current Approximate Pay -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <span class="block text-sm font-semibold text-slate-900">11. Current Approximate Pay</span>
+        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Only used to make sure new jobs pay better.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="currentPayAmount" class="block text-xs font-medium text-slate-600 mb-1">Amount (£)</label>
+            <input id="currentPayAmount" type="text" placeholder="e.g. £12.50 or £26,000"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="currentPayPeriod" class="block text-xs font-medium text-slate-600 mb-1">Pay Type</label>
+            <select id="currentPayPeriod"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+              <option value="per hour">Per Hour</option>
+              <option value="per week">Per Week</option>
+              <option value="per year">Per Year</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+    </form>
+
+    <!-- Actions Card -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button id="copyWhatsappBtn" type="button"
+          class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm py-3 px-4 rounded-xl transition-colors">
+          Copy Filled Answers for WhatsApp
+        </button>
+        <button id="downloadTxtBtn" type="button"
+          class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm py-3 px-4 rounded-xl transition-colors">
+          Download (.txt)
+        </button>
+      </div>
+      <div class="flex items-center justify-between">
+        <button id="togglePreviewBtn" type="button" class="text-xs font-medium text-emerald-700 hover:underline">
+          Show formatted WhatsApp preview
+        </button>
+        <span id="toastMsg" class="text-xs font-medium text-emerald-700 opacity-0 transition-opacity duration-200"></span>
+      </div>
+      <pre id="previewBox" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 whitespace-pre-wrap font-sans"></pre>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'maqbool_cv_form_v1';
+
+    function getRadioVal(name) {
+      const el = document.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : '';
+    }
+
+    function setRadioVal(name, val) {
+      const radios = document.querySelectorAll('input[name="' + name + '"]');
+      radios.forEach(r => { r.checked = (r.value === val); });
+    }
+
+    function collectData() {
+      return {
+        jobTitle: document.getElementById('jobTitle').value.trim(),
+        dailyDuties: document.getElementById('dailyDuties').value.trim(),
+        drivingLicence: getRadioVal('drivingLicence'),
+        drivingPoints: document.getElementById('drivingPoints').value.trim(),
+        fltLicence: getRadioVal('fltLicence'),
+        fltType: document.getElementById('fltType').value.trim(),
+        certificates: document.getElementById('certificates').value.trim(),
+        educationQual: document.getElementById('educationQual').value.trim(),
+        educationYear: document.getElementById('educationYear').value.trim(),
+        rightToWork: getRadioVal('rightToWork'),
+        visaNote: document.getElementById('visaNote').value.trim(),
+        noticePeriod: document.getElementById('noticePeriod').value,
+        shiftDay: document.getElementById('shiftDay').checked,
+        shiftNight: document.getElementById('shiftNight').checked,
+        shiftWeekend: document.getElementById('shiftWeekend').checked,
+        maxTravel: document.getElementById('maxTravel').value.trim(),
+        mobileNumber: document.getElementById('mobileNumber').value.trim(),
+        emailAddress: document.getElementById('emailAddress').value.trim(),
+        currentPayAmount: document.getElementById('currentPayAmount').value.trim(),
+        currentPayPeriod: document.getElementById('currentPayPeriod').value
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+      } catch (e) {}
+      updateProgress();
+      updatePreview();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.jobTitle) document.getElementById('jobTitle').value = d.jobTitle;
+        if (d.dailyDuties) document.getElementById('dailyDuties').value = d.dailyDuties;
+        if (d.drivingLicence) setRadioVal('drivingLicence', d.drivingLicence);
+        if (d.drivingPoints) document.getElementById('drivingPoints').value = d.drivingPoints;
+        if (d.fltLicence) setRadioVal('fltLicence', d.fltLicence);
+        if (d.fltType) document.getElementById('fltType').value = d.fltType;
+        if (d.certificates) document.getElementById('certificates').value = d.certificates;
+        if (d.educationQual) document.getElementById('educationQual').value = d.educationQual;
+        if (d.educationYear) document.getElementById('educationYear').value = d.educationYear;
+        if (d.rightToWork) setRadioVal('rightToWork', d.rightToWork);
+        if (d.visaNote) document.getElementById('visaNote').value = d.visaNote;
+        if (d.noticePeriod) document.getElementById('noticePeriod').value = d.noticePeriod;
+        document.getElementById('shiftDay').checked = Boolean(d.shiftDay);
+        document.getElementById('shiftNight').checked = Boolean(d.shiftNight);
+        document.getElementById('shiftWeekend').checked = Boolean(d.shiftWeekend);
+        if (d.maxTravel) document.getElementById('maxTravel').value = d.maxTravel;
+        if (d.mobileNumber) document.getElementById('mobileNumber').value = d.mobileNumber;
+        if (d.emailAddress) document.getElementById('emailAddress').value = d.emailAddress;
+        if (d.currentPayAmount) document.getElementById('currentPayAmount').value = d.currentPayAmount;
+        if (d.currentPayPeriod) document.getElementById('currentPayPeriod').value = d.currentPayPeriod;
+      } catch (e) {}
+    }
+
+    function updateProgress() {
+      const d = collectData();
+      const checks = [
+        Boolean(d.jobTitle),
+        Boolean(d.dailyDuties),
+        Boolean(d.drivingLicence),
+        Boolean(d.fltLicence),
+        Boolean(d.certificates),
+        Boolean(d.educationQual || d.educationYear),
+        Boolean(d.rightToWork),
+        Boolean(d.noticePeriod),
+        Boolean(d.shiftDay || d.shiftNight || d.shiftWeekend || d.maxTravel),
+        Boolean(d.mobileNumber || d.emailAddress),
+        Boolean(d.currentPayAmount)
+      ];
+      const filled = checks.filter(Boolean).length;
+      const pct = Math.round((filled / 11) * 100);
+      document.getElementById('progressLabel').textContent = filled + ' of 11 sections filled';
+      document.getElementById('progressPercent').textContent = pct + '%';
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function formatWhatsAppText() {
+      const d = collectData();
+      const shifts = [];
+      if (d.shiftDay) shifts.push('Day shifts');
+      if (d.shiftNight) shifts.push('Night shifts');
+      if (d.shiftWeekend) shifts.push('Weekends');
+
+      const drivingLine = d.drivingLicence
+        ? d.drivingLicence + (d.drivingPoints ? ' (' + d.drivingPoints + ')' : '')
+        : 'Not filled';
+      const fltLine = d.fltLicence
+        ? d.fltLicence + (d.fltType ? ' (' + d.fltType + ')' : '')
+        : 'Not filled';
+      const eduLine = [d.educationQual, d.educationYear].filter(Boolean).join(', ') || 'Not filled';
+      const rtwLine = d.rightToWork
+        ? d.rightToWork + (d.visaNote ? ' (' + d.visaNote + ')' : '')
+        : 'Not filled';
+      const shiftLine = (shifts.length ? shifts.join(', ') : 'Not selected') +
+        (d.maxTravel ? ' | Max travel: ' + d.maxTravel : '');
+      const contactLine = [
+        d.mobileNumber ? 'Mobile: ' + d.mobileNumber : '',
+        d.emailAddress ? 'Email: ' + d.emailAddress : ''
+      ].filter(Boolean).join(' | ') || 'Not filled';
+      const payLine = d.currentPayAmount ? d.currentPayAmount + ' ' + d.currentPayPeriod : 'Not filled';
+
+      return [
+        '*CV Details – Maqbool Tufail*',
+        '',
+        '*1. Job Title:* ' + (d.jobTitle || 'Not filled'),
+        '*2. Daily Work:* ' + (d.dailyDuties || 'Not filled'),
+        '*3. UK Driving Licence:* ' + drivingLine,
+        '*4. Forklift (FLT) Licence:* ' + fltLine,
+        '*5. Other Certificates:* ' + (d.certificates || 'Not filled'),
+        '*6. Highest Education:* ' + eduLine,
+        '*7. UK Right to Work:* ' + rtwLine,
+        '*8. Notice Period:* ' + (d.noticePeriod || 'Not filled'),
+        '*9. Shifts & Travel:* ' + shiftLine,
+        '*10. Contact Details:* ' + contactLine,
+        '*11. Current Pay:* ' + payLine
+      ].join('\n');
+    }
+
+    function updatePreview() {
+      document.getElementById('previewBox').textContent = formatWhatsAppText();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      setTimeout(() => { el.classList.add('opacity-0'); }, 2500);
+    }
+
+    // Duty quick-add chips
+    document.querySelectorAll('.duty-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-duty');
+        const box = document.getElementById('dailyDuties');
+        const cur = box.value.trim();
+        if (!cur) {
+          box.value = '- ' + text;
+        } else if (!cur.toLowerCase().includes(text.toLowerCase())) {
+          box.value = cur + '\n- ' + text;
+        }
+        saveState();
+      });
+    });
+
+    // Listen to all form inputs
+    document.getElementById('cvForm').addEventListener('input', saveState);
+    document.getElementById('cvForm').addEventListener('change', saveState);
+
+    // Copy to clipboard
+    document.getElementById('copyWhatsappBtn').addEventListener('click', () => {
+      const txt = formatWhatsAppText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          showToast('Copied! Ready to paste in WhatsApp.');
+        }).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    });
+
+    function fallbackCopy(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied! Ready to paste in WhatsApp.');
+      } catch (e) {
+        showToast('Could not auto-copy—open preview to copy.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Download .txt
+    document.getElementById('downloadTxtBtn').addEventListener('click', () => {
+      const txt = formatWhatsAppText();
+      const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Maqbool_Tufail_CV_Details.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded text summary.');
+    });
+
+    // Toggle preview
+    document.getElementById('togglePreviewBtn').addEventListener('click', () => {
+      const box = document.getElementById('previewBox');
+      const btn = document.getElementById('togglePreviewBtn');
+      const isHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      btn.textContent = isHidden ? 'Hide formatted WhatsApp preview' : 'Show formatted WhatsApp preview';
+      updatePreview();
+    });
+
+    // Clear form confirmation
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      document.getElementById('clearConfirmBar').classList.remove('hidden');
+    });
+    document.getElementById('confirmClearNo').addEventListener('click', () => {
+      document.getElementById('clearConfirmBar').classList.add('hidden');
+    });
+    document.getElementById('confirmClearYes').addEventListener('click', () => {
+      document.getElementById('cvForm').reset();
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      document.getElementById('clearConfirmBar').classList.add('hidden');
+      updateProgress();
+      updatePreview();
+      showToast('Form cleared.');
+    });
+
+    // Init
+    loadState();
+    updateProgress();
+    updatePreview();
+  </script>
+</body>
+</html>
