@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV Details Form – Maqbool Tufail</title>
+  <title>Professional CV Profile | Maqbool Tufail</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +13,88 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
+
+    /* UK professional recruitment style */
     :root { color-scheme: light; }
+    body { background: #f3f5f8 !important; color: #172638 !important; }
+    header {
+      background: #14283f !important;
+      border-bottom: 3px solid #9b2638 !important;
+      color: #fff !important;
+      box-shadow: 0 3px 14px rgba(15,35,55,.12) !important;
+      backdrop-filter: none !important;
+    }
+    header h1 { color: #fff !important; letter-spacing: -.025em !important; }
+    header p, header .text-slate-500, header .text-slate-600 { color: #d6e0e9 !important; }
+    header #clearBtn { color: #f1f5f9 !important; border-color: #607286 !important; background: transparent !important; }
+    header #clearBtn:hover { color: #fff !important; border-color: #e5aab2 !important; background: rgba(255,255,255,.07) !important; }
+    #progressBar { background: #557b9e !important; box-shadow: none !important; }
+    main form > section, main > section {
+      background: #fff !important;
+      border: 1px solid #dce2e8 !important;
+      border-radius: .65rem !important;
+      box-shadow: 0 2px 8px rgba(20,40,63,.045) !important;
+      transition: border-color .15s ease, box-shadow .15s ease !important;
+    }
+    main form > section:hover, main > section:hover {
+      transform: none !important;
+      border-color: #a9bacb !important;
+      box-shadow: 0 4px 12px rgba(20,40,63,.07) !important;
+    }
+    main form > section > label, main form > section > span { color: #1b3047 !important; }
+    input:not([type=radio]):not([type=checkbox]), textarea, select {
+      background: #fff !important;
+      border: 1px solid #cbd4de !important;
+      border-radius: .4rem !important;
+      box-shadow: none !important;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: #557b9e !important;
+      box-shadow: 0 0 0 3px rgba(85,123,158,.13) !important;
+    }
+    label:has(input[type=radio]), label:has(input[type=checkbox]) {
+      background: #fafbfd !important;
+      border-radius: .45rem !important;
+    }
+    label:has(input:checked) {
+      border-color: #557b9e !important;
+      background: #f0f5f9 !important;
+      box-shadow: inset 0 0 0 1px rgba(85,123,158,.1) !important;
+    }
+    .duty-chip { border-radius: .35rem !important; }
+    #copyWhatsappBtn {
+      background: #1d4b70 !important;
+      border-radius: .45rem !important;
+      box-shadow: none !important;
+    }
+    #copyWhatsappBtn:hover { background: #163b59 !important; transform: none !important; }
+    #downloadTxtBtn { border: 1px solid #cbd4de !important; border-radius: .45rem !important; }
+    #togglePreviewBtn { color: #1d4b70 !important; }
+    #previewBox { max-height: 22rem; overflow: auto; border-radius: .45rem !important; }
+    .future-hero {
+      padding: 1.45rem !important;
+      border-radius: .65rem !important;
+      color: #fff !important;
+      background: #fff !important;
+      border: 1px solid #dce2e8 !important;
+      border-top: 4px solid #9b2638 !important;
+      box-shadow: 0 2px 8px rgba(20,40,63,.045) !important;
+    }
+    .future-hero:after { display: none !important; }
+    .future-kicker { color: #9b2638 !important; letter-spacing: .12em !important; }
+    .future-hero h2 { color: #172f48 !important; font-size: 1.45rem !important; letter-spacing: -.025em !important; }
+    .future-hero p { color: #526477 !important; font-size: .85rem !important; }
+    .privacy-note {
+      background: #f4f7fa !important;
+      border: 1px solid #dce4eb !important;
+      border-radius: .45rem !important;
+      color: #43566a !important;
+      font-size: .75rem !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
     body {
       background:
         radial-gradient(ellipse at 12% 0%, rgba(34,211,238,.16), transparent 34rem),
@@ -116,8 +197,8 @@
     <div class="max-w-2xl mx-auto px-4 py-4">
       <div class="flex items-center justify-between gap-3">
         <div>
-          <h1 class="text-lg sm:text-xl font-bold text-slate-900">CV Details Form – Maqbool Tufail</h1>
-          <p class="text-xs sm:text-sm text-slate-500">Fill each box below, then tap Copy for WhatsApp.</p>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900">Professional CV Profile | Maqbool Tufail</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Employment history, skills and availability for UK job applications.</p>
         </div>
         <button id="clearBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-rose-600 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-rose-200 transition-colors shrink-0">
           Clear Form
@@ -150,29 +231,29 @@
   <!-- Main Form -->
   <main class="max-w-2xl mx-auto px-4 mt-5 space-y-4">
     <section class="future-hero">
-      <div class="future-kicker">Career profile workspace</div>
-      <h2>Build your next opportunity.</h2>
-      <p>Complete your experience, licences and work preferences in one place. Your answers are formatted for a recruiter-ready handover.</p>
-      <div class="privacy-note"><span aria-hidden="true">◆</span><span><strong>Private by default:</strong> answers are saved only in this browser on this device. They are not uploaded to a server or shared automatically. Avoid using a shared device, and download or copy your answers before clearing browser data.</span></div>
+      <div class="future-kicker">UK EMPLOYMENT PROFILE</div>
+      <h2>A clear profile for your next role.</h2>
+      <p>Provide accurate details for UK employers and recruitment agencies. Your information can be copied into a concise candidate summary.</p>
+      <div class="privacy-note"><span aria-hidden="true">◆</span><span><strong>Your privacy:</strong> Your answers are stored in this browser on this device only. They are not sent to an employer or uploaded to a server. Use a private device and save a copy before clearing browser data.</span></div>
     </section>
     <form id="cvForm" class="space-y-4" novalidate>
 
       <!-- 1. Job Title -->
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
         <label for="jobTitle" class="block text-sm font-semibold text-slate-900">
-          1. Exact Job Title at Shinco Racing Ltd
+          1. Current Job Title at Shinco Racing Ltd
         </label>
-        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">What is your official job title?</p>
+        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Enter the job title shown by your employer, if known.</p>
         <input id="jobTitle" type="text" placeholder="e.g. Stable Hand / Yard Operative / General Worker"
           class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
       </section>
 
-      <!-- 2. Daily Work / Duties -->
+      <!-- 2. Main Duties and Responsibilities -->
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
         <label for="dailyDuties" class="block text-sm font-semibold text-slate-900">
           2. Daily Work / Duties
         </label>
-        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Type what you actually do day-to-day, or tap quick examples below to add them:</p>
+        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Describe your regular duties. Select any examples that accurately reflect your work:</p>
         <div class="flex flex-wrap gap-1.5 mb-2.5" id="dutyChips">
           <button type="button" data-duty="Yard upkeep and cleaning" class="duty-chip text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200 transition-colors">+ Yard upkeep</button>
           <button type="button" data-duty="Loading and unloading deliveries" class="duty-chip text-xs bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1 rounded-full border border-slate-200 transition-colors">+ Loading/unloading</button>
@@ -184,7 +265,7 @@
           class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"></textarea>
       </section>
 
-      <!-- 3. UK Driving Licence -->
+      <!-- 3. Driving Licence -->
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
         <span class="block text-sm font-semibold text-slate-900">3. UK Driving Licence</span>
         <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Select your current licence status:</p>
@@ -209,7 +290,7 @@
         </div>
       </section>
 
-      <!-- 4. Forklift (FLT) Licence -->
+      <!-- 4. Forklift Truck (FLT) Training / Certificate -->
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
         <span class="block text-sm font-semibold text-slate-900">4. Forklift (FLT) Licence</span>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2.5">
@@ -236,14 +317,14 @@
       <!-- 5. Other Certificates -->
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
         <label for="certificates" class="block text-sm font-semibold text-slate-900">
-          5. Any Other Certificates / Training
+          5. Additional Training and Certificates
         </label>
         <p class="text-xs text-slate-500 mt-0.5 mb-2.5">e.g. Health &amp; Safety, Manual Handling, First Aid, CSCS (or type "None")</p>
         <input id="certificates" type="text" placeholder="e.g. Manual Handling (2023), or None"
           class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
       </section>
 
-      <!-- 6. Highest Education -->
+      <!-- 6. Education and Qualifications -->
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
         <span class="block text-sm font-semibold text-slate-900">6. Highest Education</span>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-2.5">
@@ -262,7 +343,7 @@
 
       <!-- 7. UK Right to Work -->
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <span class="block text-sm font-semibold text-slate-900">7. UK Right to Work / Visa Status</span>
+        <span class="block text-sm font-semibold text-slate-900">7. Right to Work in the UK</span>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5">
           <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
             <input type="radio" name="rightToWork" value="British Citizen" class="accent-emerald-600 w-4 h-4" />
@@ -291,9 +372,9 @@
       <!-- 8. Notice Period -->
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
         <label for="noticePeriod" class="block text-sm font-semibold text-slate-900">
-          8. Notice Period at Current Job
+          8. Notice Period / Availability
         </label>
-        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">How soon can you start a new job?</p>
+        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">When could you realistically start a new role?</p>
         <select id="noticePeriod"
           class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
           <option value="">Select notice period...</option>
@@ -307,8 +388,8 @@
 
       <!-- 9. Shifts & Travel -->
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <span class="block text-sm font-semibold text-slate-900">9. Shift &amp; Travel Preferences</span>
-        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Tick all shifts you are okay working:</p>
+        <span class="block text-sm font-semibold text-slate-900">9. Shift and Travel Availability</span>
+        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Select all shift patterns you are available to work:</p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
             <input id="shiftDay" type="checkbox" class="accent-emerald-600 w-4 h-4 rounded" />
@@ -332,7 +413,7 @@
 
       <!-- 10. Contact Details -->
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <span class="block text-sm font-semibold text-slate-900">10. Contact Details for CV</span>
+        <span class="block text-sm font-semibold text-slate-900">10. Contact Details</span>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5">
           <div>
             <label for="mobileNumber" class="block text-xs font-medium text-slate-600 mb-1">UK Mobile Number</label>
@@ -347,10 +428,10 @@
         </div>
       </section>
 
-      <!-- 11. Current Approximate Pay -->
+      <!-- 11. Current Pay (Optional - for job matching only) -->
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
         <span class="block text-sm font-semibold text-slate-900">11. Current Approximate Pay</span>
-        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Only used to make sure new jobs pay better.</p>
+        <p class="text-xs text-slate-500 mt-0.5 mb-2.5">Optional. This helps compare potential opportunities and is not normally included on a UK CV.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="currentPayAmount" class="block text-xs font-medium text-slate-600 mb-1">Amount (£)</label>
@@ -376,7 +457,7 @@
       <div class="flex flex-col sm:flex-row gap-2.5">
         <button id="copyWhatsappBtn" type="button"
           class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm py-3 px-4 rounded-xl transition-colors">
-          Copy Filled Answers for WhatsApp
+          Copy Candidate Summary
         </button>
         <button id="downloadTxtBtn" type="button"
           class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm py-3 px-4 rounded-xl transition-colors">
@@ -385,7 +466,7 @@
       </div>
       <div class="flex items-center justify-between">
         <button id="togglePreviewBtn" type="button" class="text-xs font-medium text-emerald-700 hover:underline">
-          Show formatted WhatsApp preview
+          Preview Candidate Summary
         </button>
         <span id="toastMsg" class="text-xs font-medium text-emerald-700 opacity-0 transition-opacity duration-200"></span>
       </div>
@@ -515,19 +596,19 @@
       const payLine = d.currentPayAmount ? d.currentPayAmount + ' ' + d.currentPayPeriod : 'Not filled';
 
       return [
-        '*CV Details – Maqbool Tufail*',
+        '*Candidate Profile – Maqbool Tufail*',
         '',
         '*1. Job Title:* ' + (d.jobTitle || 'Not filled'),
-        '*2. Daily Work:* ' + (d.dailyDuties || 'Not filled'),
+        '*2. Main Duties:* ' + (d.dailyDuties || 'Not filled'),
         '*3. UK Driving Licence:* ' + drivingLine,
         '*4. Forklift (FLT) Licence:* ' + fltLine,
-        '*5. Other Certificates:* ' + (d.certificates || 'Not filled'),
-        '*6. Highest Education:* ' + eduLine,
-        '*7. UK Right to Work:* ' + rtwLine,
-        '*8. Notice Period:* ' + (d.noticePeriod || 'Not filled'),
-        '*9. Shifts & Travel:* ' + shiftLine,
+        '*5. Additional Training:* ' + (d.certificates || 'Not filled'),
+        '*6. Education & Qualifications:* ' + eduLine,
+        '*7. Right to Work in the UK:* ' + rtwLine,
+        '*8. Availability:* ' + (d.noticePeriod || 'Not filled'),
+        '*9. Shift & Travel Availability:* ' + shiftLine,
         '*10. Contact Details:* ' + contactLine,
-        '*11. Current Pay:* ' + payLine
+        '*11. Current Pay (for job matching only):* ' + payLine
       ].join('\n');
     }
 
