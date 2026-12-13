@@ -8,7 +8,7 @@ A single-file, dependency-free CV information workflow for GitHub Pages.
 - Live UK-style, ATS-friendly CV preview. Empty sections are omitted.
 - Add, edit, remove and reorder jobs, qualifications and skills.
 - Browser-local autosave and migration of answers from the previous `maqbool_cv_form_v1` form where possible.
-- Plain-text CV download, browser print / Save as PDF, and optional copy-to-clipboard.
+- Plain-text CV download, browser print / Save as PDF, optional copy-to-clipboard, and a separate copy-only candidate summary that can be pasted into WhatsApp if desired.
 - Explicit consent and a second confirmation before any submission request.
 - Submission lock, service error feedback and retry without clearing local answers.
 - No analytics, tracking pixels, external fonts, CSS frameworks or client-side secrets.
